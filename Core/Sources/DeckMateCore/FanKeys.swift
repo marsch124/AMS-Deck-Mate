@@ -25,8 +25,52 @@ public enum FanKeys {
     /// The choice a fan key asks for; nil for any other switch (and for "fan:" with nothing behind it).
     public static func choice(of target: String) -> String? {
         guard target.hasPrefix(prefix) else { return nil }
-        let word = String(target.dropFirst(prefix.count))
+        var word = String(target.dropFirst(prefix.count))
+        // A time of its own (0.29): "fan:cool:1" = Cool for 1 minute. Only whole minutes, 1 to 600.
+        if let colon = word.firstIndex(of: ":") {
+            let digits = word[word.index(after: colon)...]
+            guard !digits.isEmpty, digits.allSatisfy(\.isASCII), digits.allSatisfy(\.isNumber),
+                  let count = Int(digits), (1...600).contains(count) else { return nil }
+            word = String(word[..<colon])
+        }
         return word.isEmpty || word.contains(where: { !$0.isLetter }) ? nil : word
+    }
+
+    /// A fan key with a time of its own (0.29): "fan:cool:1" asks for Cool for 1 minute. Used for the
+    /// double press of the Cool and Full keys (his pick, 30 Nov 2026).
+    public static func target(_ choice: String, minutes: Int) -> String { prefix + choice + ":\(minutes)" }
+
+    /// The extra choices offered in "Set up keys" (0.29): Cool and Full for 1 minute.
+    public static let oneMinuteTargets = [target("cool", minutes: 1), target("full", minutes: 1)]
+
+    /// The minutes a fan key asks for: its own time ("fan:cool:1" = 1), else 10 for Cool and Full;
+    /// nil = no time (Automatic) or not a fan key.
+    public static func minutes(of target: String) -> Int? {
+        guard let choice = choice(of: target), seconds(for: choice) != nil else { return nil }
+        if let colon = target.dropFirst(prefix.count).firstIndex(of: ":") {
+            return Int(target[target.index(after: colon)...])
+        }
+        return minutes
+    }
+
+    /// What a press of this fan key asks AMS Fan Menu for: "automatic", "cool:600", "cool:60".
+    public static func wish(target: String) -> String? {
+        guard let choice = choice(of: target) else { return nil }
+        return minutes(of: target).map { "\(choice):\($0 * 60)" } ?? choice
+    }
+
+    /// In lists and notes, from the key's target: "Automatic", "Cool for 10 minutes", "Cool for 1 minute".
+    public static func targetLongWords(_ target: String) -> String {
+        guard let choice = choice(of: target) else { return "" }
+        guard let minutes = minutes(of: target) else { return words(choice) }
+        return "\(words(choice)) for \(minutes) minute" + (minutes == 1 ? "" : "s")
+    }
+
+    /// The words on a key with this target while it is off: "Cool 10 min", "Cool 1 min".
+    public static func keyWords(target: String, isOn: Bool, left: Int?) -> String {
+        guard let choice = choice(of: target) else { return "" }
+        if !isOn, let minutes = minutes(of: target) { return "\(words(choice)) \(minutes) min" }
+        return keyWords(choice, isOn: isOn, left: left)
     }
 
     /// The words for a choice: "Automatic", "Cool", "Full" (Fan Menu's "mySpeed" becomes "My speed").

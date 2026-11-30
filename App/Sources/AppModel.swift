@@ -428,7 +428,11 @@ final class AppModel: ObservableObject {
         if KeepAwake.isOn { on.insert(SwitchKeys.awake) }
         // The fan choice that is on, as AMS Fan Menu wrote it down.
         let fanFile = try? Data(contentsOf: AppModel.fanState)
-        if let fan = FanKeys.on(state: fanFile) { on.insert(fan) }
+        if let fan = FanKeys.on(state: fanFile) {
+            on.insert(fan)
+            // A key of its own for 1 minute (0.29) is lit with its choice.
+            on.formUnion(FanKeys.oneMinuteTargets.filter { FanKeys.choice(of: $0) == FanKeys.choice(of: fan) })
+        }
         // This runs every 2 seconds, so the fan key is redrawn only when its minute changes.
         let left = FanKeys.minutesLeft(state: fanFile, now: Date().timeIntervalSince1970)
         // The chip temperature, from Fan Menu's now.json; redrawn only when the whole degree shown changes.
@@ -590,10 +594,10 @@ final class AppModel: ObservableObject {
 
     /// A fan key was pressed: AMS Fan Menu is asked for the choice. When it is not open it is opened
     /// first and asked a moment later; when it is not on this Mac the note says so.
-    private func askFans(_ choice: String) {
+    private func askFans(_ target: String) {
         let ask = {
             DistributedNotificationCenter.default().postNotificationName(
-                Notification.Name(FanKeys.ask), object: FanKeys.wish(choice), userInfo: nil, deliverImmediately: true)
+                Notification.Name(FanKeys.ask), object: FanKeys.wish(target: target) ?? "", userInfo: nil, deliverImmediately: true)
         }
         if !NSRunningApplication.runningApplications(withBundleIdentifier: FanKeys.app).isEmpty {
             ask()
@@ -644,7 +648,7 @@ final class AppModel: ObservableObject {
             askChipGraph()
             return
         case let target where FanKeys.isFan(target):
-            askFans(FanKeys.choice(of: target) ?? "")
+            askFans(target)
         default:
             let isOn = switchedOn.contains(action.target)
             if let step = SwitchKeys.step(of: action, isOn: isOn) { ActionRunner.run(step) }

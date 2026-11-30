@@ -85,7 +85,7 @@ public enum KeySays {
         case .toggle:
             if ChipKey.isChip(target) { return ChipKey.says }
             if FanSpeedKey.isFans(target) { return FanSpeedKey.says }
-            if let choice = FanKeys.choice(of: target) { return "Fans: \(FanKeys.longWords(choice))" }
+            if FanKeys.isFan(target) { return "Fans: \(FanKeys.targetLongWords(target))" }
             if target == SwitchKeys.dark { return "Switches dark mode" }
             if target == SwitchKeys.mute { return "Switches the sound on or off" }
             if target == SwitchKeys.awake { return "Keeps the Mac awake, on or off" }

@@ -282,7 +282,7 @@ public enum ActionWords {
         case .timer: return "Timer: \(TimerKeys.minutes(action.target)) min"
         case .toggle:
             if FanSpeedKey.isFanMenuFigure(action.target) { return "Opened the Fan Menu graph" }
-            if let choice = FanKeys.choice(of: action.target) { return "Fans: \(FanKeys.longWords(choice))" }
+            if FanKeys.isFan(action.target) { return "Fans: \(FanKeys.targetLongWords(action.target))" }
             return action.target == SwitchKeys.dark ? "Switched dark mode" : action.target == SwitchKeys.mute ? "Switched the sound"
                 : action.target == SwitchKeys.awake ? "Switched keep awake" : "Switched"
         case .appleShortcut: return action.target.isEmpty ? "No Shortcut picked" : "Ran the Shortcut “\(action.target)”"

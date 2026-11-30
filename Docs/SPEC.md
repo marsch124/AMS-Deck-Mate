@@ -1,4 +1,4 @@
-# AMS Deck Mate, specification, version 0.27 (build 37), 27 Nov 2026; iPhone and iPad app 0.36 (build 42)
+# AMS Deck Mate, specification, version 0.29 (build 39), 30 Nov 2026; iPhone and iPad app 0.37 (build 43)
 
 A Mac menu bar app that drives a Stream Deck box with 15 keys straight over its cable, without Elgato's app and without a subscription.
 
@@ -9,6 +9,7 @@ A Mac menu bar app that drives a Stream Deck box with 15 keys straight over its 
 - Mac app: menu bar only, no Dock icon. The version shows in Settings.
 - Since 0.3 also an iPhone app that shows and presses the same keys (section 17).
 - Since 0.6 (Mac) and 0.8 (iPad): the navigation picture on an iPad held on its side (section 29); since 0.10 also on an iPhone held on its side, with the side panel and the lock in Settings (section 34).
+- Since 0.29 (Mac, build 39; iPhone and iPad stay 0.37, build 43), 30 Nov 2026: a double press on the Cool or Full fan key asks AMS Fan Menu for 1 minute, a single press stays 10 minutes; a fan key can carry its own minutes (`fan:cool:1`); the Switch key has two more choices, "Fans: Cool for 1 minute" and "Fans: Full for 1 minute" (11 in all instead of 9) (section 155).
 - Since 0.27 (Mac, build 37) and 0.36 (iPhone and iPad, build 42), 27 Nov 2026: app keys wear the colour of their app's icon (section 150), keys can ask first with "press again" (section 151), and the pages of "Several pages at once" are set apart on the iPhone and iPad (section 152).
 - Since 0.26 (Mac, build 36) and 0.35 (iPhone and iPad, build 41), 27 Nov 2026: Hubs, start screens (section 149): a page group can be marked as a Hub; an iPad on its side shows a Hub with all its pages and any other page group with one page; a Hub key under the Favourites goes between the Hubs.
 - Since 0.34 (iPhone and iPad, build 40; Mac stays 0.25), 26 Nov 2026: a page group with one page keeps the usual screen of "Several pages at once" (section 148), so the favourites stay in their place. Link version (11) and keys-file format (3) stay.
@@ -274,6 +275,8 @@ Since 0.16.1 `Tools/install.sh` does steps 3 to 5: it stops the app politely, co
 **0.24 (Mac, build 34; iPhone and iPad stay 0.33; 26 Nov 2026).** A key can wear a colour of its own (section 146). Keys-file format (3) unchanged. Not yet proven: the colours on the real Stream Deck box and on the real iPhone and iPad.
 
 **0.23 (Mac, build 33; iPhone and iPad 0.33, build 39; 26 Nov 2026).** The Training today key (section 145); link version 11. Keys-file format (3) unchanged. Not yet proven: the Keychain group shared with AMS Triathlon Training on a real iPhone, the file on a real Mac and macOS's question, the links really opening AMS Triathlon Training, the real Stream Deck box.
+
+**0.29 (Mac, build 39, 30 Nov 2026; iPhone and iPad stay 0.37, build 43).** The double press of the Cool and Full fan keys, 1 minute (section 155). Keys-file format (3) and link version (11) unchanged. Not yet proven: with a real AMS Fan Menu 0.3.1 or newer and real fans; the Stream Deck box.
 
 **0.22 (Mac, build 32, 25 Nov 2026; iPhone and iPad stay 0.32, build 38).** The fan speed key (section 144). Keys-file format (3) and link version (10) unchanged. Not yet proven: with a real AMS Fan Menu 0.6; the Stream Deck box.
 
@@ -1517,3 +1520,16 @@ Only the key screen of the iPhone and iPad app changes; the Mac app is unchanged
 - **Signs.** One new line in "Signs in this app" (Mac and phone): a Live key in the colour of the app it opens = nothing special, with the signal colours listed; one line for raspberry (a link with no icon of its own yet). The lines that said teal or "links teal" are changed.
 - **Texts.** What's new Mac 0.28 and iPhone and iPad 0.37; How it works ("The look of a key", "Recent file key", "Weather key", "Garmin number key", "Body Battery key", "Search for the copied text key", "Training today key", "Signs in this app"); this section.
 - **Not yet proven.** On the real box and on a real iPhone or iPad.
+
+## 155. Cool and Full for 1 minute on a double press (Mac 0.29 build 39; shown by iPhone and iPad 0.37 build 43)
+- **Version.** Before: Mac 0.28 (build 38). Now: Mac 0.29 (build 39), 30 Nov 2026; iPhone and iPad stay 0.37 (build 43). Link version (11) and keys-file format (3) unchanged. The Mac draws every key picture and does the waiting for a double press (section 141), so the phone needs no change.
+- **Before.** The Cool and Full keys always asked AMS Fan Menu for 10 minutes (section 137) and had no double press. The Switch key had nine choices.
+- **Now.** A single press on the Cool or Full key asks for 10 minutes, as before. A double press asks for 1 minute: `"cool:60"` or `"full:60"`, the object of the distributed notification `com.schabbauer.AMSFanMenu.choose` (same as section 137, only the seconds differ). After the minute AMS Fan Menu gives the fans back to the Mac (Automatic). The owner's pick, 30 Nov 2026.
+- **A time of its own.** A fan key target may carry its own minutes: `fan:cool:1` (whole minutes 1 to 600; anything else is no fan key, `FanKeys.isFan` false). `FanKeys.choice(of:)` reads the choice before the second colon. New in `FanKeys`: `target(_:minutes:)` builds it, `oneMinuteTargets` is `["fan:cool:1", "fan:full:1"]`, `minutes(of:)` gives the key's own time, else 10 for Cool and Full, nil for Automatic, `wish(target:)` gives what a press asks for ("automatic", "cool:600", "cool:60"), `targetLongWords(_:)` gives "Cool for 1 minute" (and "Cool for 10 minutes"), `keyWords(target:isOn:left:)` gives "Cool 1 min" while the key is off and the minutes left while it is on (section 140). `KeySays` uses `targetLongWords`: "Fans: Cool for 1 minute". A target with no time (`fan:cool`) still means 10 minutes, so no key already made changes.
+- **Set up keys.** "Switch (on or off)" has two more choices: "Fans: Cool for 1 minute" and "Fans: Full for 1 minute" (11 in all instead of 9). Pick one as a key's double press (section 141), or as a key of its own: such a key reads "Cool 1 min" or "Full 1 min".
+- **The owner's deck.** The Cool and Full keys on Now › Live (places 4 and 5 counting from 1; keys file "3" and "4"), got the double press "Cool for 1 minute" / "Full for 1 minute". They show the small "×2" and a single press on them waits a third of a second (0.33 seconds), as every double-press key does.
+- **Needs.** AMS Fan Menu 0.3.1 or newer (it understands a time). AMS Fan Menu 0.7.2 and 0.7.3 (30 Nov 2026) also got a "1 min" pick in its "For" line and "Cool for 1 min" in its right-click menu.
+- **Signs.** None new. The "×2" keeps its one meaning (a double press); the line "Words on a fan key" now also says "Cool 1 min" = a key that gives 1 minute.
+- **Tests.** Small data tests in `FanKeysTests` for the time of a target, the wish ("cool:600", "cool:60"), the words and the 1 to 600 limit.
+- **Texts.** What's new Mac 0.29; How it works ("Switch key (on or off)", "Signs in this app"); this section.
+- **Not yet proven.** The 1 minute on real fans with AMS Fan Menu 0.7.x; the Stream Deck box.

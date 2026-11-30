@@ -506,7 +506,7 @@ struct SettingsView: View {
             case .toggle:
                 if ChipKey.isChip(key.action.target) { return ChipKey.longWords }
                 if FanSpeedKey.isFans(key.action.target) { return FanSpeedKey.longWords }
-                if let choice = FanKeys.choice(of: key.action.target) { return "Fans: \(FanKeys.longWords(choice))" }
+                if FanKeys.isFan(key.action.target) { return "Fans: \(FanKeys.targetLongWords(key.action.target))" }
                 return key.action.target == SwitchKeys.dark ? "Dark mode switch" : key.action.target == SwitchKeys.mute ? "Mute switch"
                     : key.action.target == SwitchKeys.awake ? "Keep awake switch" : "Switch"
             case .macDo: return MacDoKeys.what(key.action.target).title

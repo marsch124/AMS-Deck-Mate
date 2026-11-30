@@ -120,7 +120,7 @@ public enum SwitchKeys {
         case awake: return isOn ? "Awake" : "May sleep"
         default:
             // A fan key that is off says what a press gives; one that is on shows what is left of its time.
-            if let choice = FanKeys.choice(of: target) { return FanKeys.keyWords(choice, isOn: isOn, left: fanLeft) }
+            if FanKeys.isFan(target) { return FanKeys.keyWords(target: target, isOn: isOn, left: fanLeft) }
             return isOn ? "On" : "Off"
         }
     }

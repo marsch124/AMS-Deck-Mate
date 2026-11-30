@@ -331,6 +331,7 @@ struct ActionFields: View {
                 Text("Mute the sound").tag(SwitchKeys.mute)
                 Text("Keep the Mac awake").tag(SwitchKeys.awake)
                 ForEach(FanKeys.choices, id: \.self) { Text("Fans: \(FanKeys.longWords($0))").tag(FanKeys.target($0)) }
+                ForEach(FanKeys.oneMinuteTargets, id: \.self) { Text("Fans: \(FanKeys.targetLongWords($0))").tag($0) }
                 Text(ChipKey.longWords).tag(ChipKey.target)
                 Text(FanSpeedKey.longWords).tag(FanSpeedKey.target)
                 Text("Two things in turn").tag("own")
@@ -362,7 +363,7 @@ struct ActionFields: View {
             } else if FanSpeedKey.isFans(action.target) {
                 note("Shows how fast the faster of the Mac's fans turns, in turns per minute (\"Fans 1,650\"), live. \"Fans off\" means the fans stand still. A press opens the large graph of AMS Fan Menu. It needs AMS Fan Menu 0.6 or later running on this Mac; without it the key reads \"Fans –\". It is a figure, not a switch, so it shows no switch mark.")
             } else if FanKeys.isFan(action.target) {
-                note("Asks AMS Fan Menu, which must be on this Mac, to run the fans this way. Cool and Full last \(FanKeys.minutes) minutes, then the fans go back to Automatic by themselves (AMS Fan Menu 0.3.1 or later); a second press starts the \(FanKeys.minutes) minutes afresh. The fan key of the choice that is on shows the filled switch mark.")
+                note("Asks AMS Fan Menu, which must be on this Mac, to run the fans this way. Cool and Full last \(FanKeys.minutes) minutes, then the fans go back to Automatic by themselves (AMS Fan Menu 0.3.1 or later); a second press starts the \(FanKeys.minutes) minutes afresh. \"Cool for 1 minute\" and \"Full for 1 minute\" last 1 minute; on the Cool and Full keys a double press can ask for them. The fan key of the choice that is on shows the filled switch mark.")
             } else if action.target == SwitchKeys.awake {
                 note("While it is on, the Mac and its screen do not go to sleep by themselves. Press again to switch it off. It is off again after AMS Deck Mate quits or the Mac restarts.")
             } else {

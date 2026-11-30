@@ -33,7 +33,7 @@ enum Outside {
         case .toggle where ChipKey.isChip(key.action.target): return ChipKey.longWords
         case .toggle where FanSpeedKey.isFans(key.action.target): return FanSpeedKey.longWords
         case .toggle where FanKeys.isFan(key.action.target):
-            return "Fans: \(FanKeys.longWords(FanKeys.choice(of: key.action.target) ?? ""))"
+            return "Fans: \(FanKeys.targetLongWords(key.action.target))"
         default: return key.action.type.title
         }
     }

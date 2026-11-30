@@ -142,4 +142,21 @@ final class FanSpeedKeyTests: XCTestCase {
         XCTAssertEqual(KeyCheck.problem(key, in: DeckProfile(), deck: Deck(), world: world(false)), "AMS Fan Menu is not on this Mac")
         XCTAssertEqual(FanSpeedKey.longWords, "Fans: fan speed")
     }
+
+    /// 0.29: a fan key with a time of its own, "fan:cool:1" — the double press of his Cool and Full keys.
+    func testOneMinuteFanKeys() {
+        XCTAssertEqual(FanKeys.target("cool", minutes: 1), "fan:cool:1")
+        XCTAssertEqual(FanKeys.choice(of: "fan:cool:1"), "cool")
+        XCTAssertNil(FanKeys.choice(of: "fan:cool:"))
+        XCTAssertNil(FanKeys.choice(of: "fan:cool:0"))
+        XCTAssertNil(FanKeys.choice(of: "fan:cool:1x"))
+        XCTAssertEqual(FanKeys.wish(target: "fan:cool:1"), "cool:60")
+        XCTAssertEqual(FanKeys.wish(target: "fan:full:1"), "full:60")
+        XCTAssertEqual(FanKeys.wish(target: "fan:cool"), "cool:600")
+        XCTAssertEqual(FanKeys.wish(target: "fan:automatic"), "automatic")
+        XCTAssertEqual(FanKeys.oneMinuteTargets.map { FanKeys.targetLongWords($0) }, ["Cool for 1 minute", "Full for 1 minute"])
+        XCTAssertEqual(FanKeys.targetLongWords("fan:cool"), "Cool for 10 minutes")
+        XCTAssertEqual(FanKeys.keyWords(target: "fan:cool:1", isOn: false, left: nil), "Cool 1 min")
+        XCTAssertEqual(FanKeys.keyWords(target: "fan:cool", isOn: false, left: nil), "Cool 10 min")
+    }
 }
