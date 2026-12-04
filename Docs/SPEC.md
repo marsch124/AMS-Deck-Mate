@@ -1547,6 +1547,10 @@ Only the key screen of the iPhone and iPad app changes; the Mac app is unchanged
 - Each part ends with a small "Back to the top" word that scrolls to the top of the course. No new mark, so "Signs in this app" is unchanged.
 - Rule test: every part id is non-empty and unique, so every contents row has a target.
 
+## 158. Marked part and floating "Back to the top" (Mac 0.32 build 42; iPhone and iPad 0.40 build 46)
+- Each part reports its top edge in the scroll view (`onGeometryChange`, `.scrollView` space) to `GuideScrollState`. The part in view is the last one whose top is within 60 points of the top; its contents row is bold on a tinted background in the part's colour.
+- When the first part's top is more than 40 points above the top (the contents list is out of sight), a capsule "Back to the top" (identifier `guide-back-to-top`) floats at the bottom right of the page and scrolls to the top of the course. It replaces the per-part words of section 157.
+
 ## Appendix: the old "How it works" texts (versions up to 0.29 Mac / 0.37 iPhone & iPad)
 
 From 0.30 (Mac) / 0.38 (iPhone and iPad) the in-app guide is a short picture course; every detail lives here and in the sections above.

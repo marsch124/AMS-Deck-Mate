@@ -59,6 +59,8 @@ struct PhoneSettings: View {
         return "Version \(info?["CFBundleShortVersionString"] as? String ?? "?") (\(info?["CFBundleVersion"] as? String ?? "?"))"
     }
 
+    @StateObject private var guideScroll = GuideScrollState()
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
@@ -84,6 +86,7 @@ struct PhoneSettings: View {
                     .accessibilityIdentifier("tab-\(item.rawValue)")
                 }
             }
+            ScrollViewReader { proxy in
             ScrollView {
                 Group {
                     switch tab {
@@ -93,6 +96,9 @@ struct PhoneSettings: View {
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .onAppear { guideScroll.proxy = proxy }
+            .overlay(alignment: .bottomTrailing) { backToTop }
             }
         }
         .padding(16)
@@ -323,10 +329,22 @@ struct PhoneSettings: View {
         }
     }
 
+    @ViewBuilder private var backToTop: some View {
+        if tab == .guide && guideScroll.away {
+            Button { guideScroll.go("guide-top") } label: {
+                Label("Back to the top", systemImage: "arrow.up").font(.caption.weight(.semibold))
+                    .foregroundStyle(.white).padding(.horizontal, 10).padding(.vertical, 6)
+                    .background(PhonePalette.fill("settings"), in: Capsule())
+            }
+            .buttonStyle(.plain).padding(8)
+            .accessibilityIdentifier("guide-back-to-top")
+        }
+    }
+
     // MARK: How it works and What's new
 
     private var guidePage: some View {
-        GuideCourseView(parts: GuideCourse.phone)
+        GuideCourseView(parts: GuideCourse.phone, scroll: guideScroll)
     }
 
     private var newsPage: some View {

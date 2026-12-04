@@ -346,5 +346,6 @@ final class DeckScreenTests: XCTestCase {
         XCTAssertTrue(part.waitForExistence(timeout: 5))
         sleep(1)
         XCTAssertLessThan(part.frame.minY, app.frame.height * 0.5)
+        XCTAssertTrue(app.buttons["guide-back-to-top"].waitForExistence(timeout: 3))
     }
 }

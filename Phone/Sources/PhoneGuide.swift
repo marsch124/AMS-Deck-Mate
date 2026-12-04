@@ -4,6 +4,12 @@ enum PhoneGuide {
     struct Release: Identifiable { let id: String; let date: String; let new: [String]; let changed: [String]; let fixed: [String] }
 
     static let releases: [Release] = [
+        Release(id: "0.40", date: "4 Dec 2026", new: [
+            "The part you are reading is marked in the contents list. Before: the 13 titles in the list all looked the same, wherever you were on the page. Now: the title of the part in view is bold on a soft tinted background, and it changes as you scroll.",
+            "A \"Back to the top\" button floats at the bottom right of How it works as soon as the contents list has scrolled out of sight; one tap returns to the list."
+        ], changed: [
+            "Before: every one of the 13 parts ended with its own small \"Back to the top\" word. Now: those 13 words are gone, the one floating button replaces them."
+        ], fixed: []),
         Release(id: "0.39", date: "4 Dec 2026", new: [
             "A contents list at the top of How it works. Before: the guide was one long page of 13 parts and you scrolled to find a part. Now: the first thing on the page is a list of all 13 parts, numbered 1 to 13, each title in its own heading colour; a tap on a title scrolls the page to that part.",
             "Every part ends with a small \"Back to the top\" word; a tap scrolls back to the list."

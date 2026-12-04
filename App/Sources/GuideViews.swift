@@ -88,20 +88,43 @@ private struct GuideBigView: View {
     }
 }
 
+/// Where the reader is in the course: the scroll proxy, the part in view, and whether the contents list is out of sight.
+final class GuideScrollState: ObservableObject {
+    @Published var current = ""
+    @Published var away = false
+    var proxy: ScrollViewProxy?
+    private var places: [String: CGFloat] = [:]
+
+    func go(_ id: String) { withAnimation { proxy?.scrollTo(id, anchor: .top) } }
+
+    func report(_ id: String, _ y: CGFloat, order: [String]) {
+        places[id] = y
+        let here = order.last { (places[$0] ?? .infinity) <= 60 } ?? order.first ?? ""
+        if here != current { current = here }
+        let gone = (places[order.first ?? ""] ?? 0) < -40
+        if gone != away { away = gone }
+    }
+}
+
 /// The whole course: heading, picture (click = bigger), then the lines, the first ones with their circle.
 struct GuideCourseView: View {
     let parts: [GuidePart]
+    @ObservedObject var scroll: GuideScrollState
     @Environment(\.colorScheme) private var scheme
 
-    private func contents(_ proxy: ScrollViewProxy) -> some View {
+    init(parts: [GuidePart], scroll: GuideScrollState = GuideScrollState()) { self.parts = parts; self.scroll = scroll }
+
+    private var contents: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 210), spacing: 10, alignment: .leading)], alignment: .leading, spacing: 4) {
             ForEach(Array(parts.enumerated()), id: \.element.id) { index, part in
-                Button { withAnimation { proxy.scrollTo(part.id, anchor: .top) } } label: {
+                Button { scroll.go(part.id) } label: {
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
                         Text("\(index + 1)").font(.caption.monospacedDigit()).foregroundStyle(.secondary).frame(minWidth: 16, alignment: .trailing)
-                        Text(part.title).font(.callout).foregroundStyle(Palette.part(part.part, scheme)).multilineTextAlignment(.leading)
+                        Text(part.title).font(.callout.weight(scroll.current == part.id ? .bold : .regular)).foregroundStyle(Palette.part(part.part, scheme)).multilineTextAlignment(.leading)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.vertical, 2).padding(.horizontal, 4)
+                    .background(scroll.current == part.id ? Palette.part(part.part, scheme).opacity(0.14) : Color.clear, in: RoundedRectangle(cornerRadius: 6))
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -111,11 +134,10 @@ struct GuideCourseView: View {
     }
 
     var body: some View {
-        ScrollViewReader { proxy in
         VStack(alignment: .leading, spacing: 22) {
             Text("Press a part’s picture to see it bigger. Numbered circles on a picture match the numbered lines.")
                 .font(.callout).foregroundStyle(.secondary)
-            contents(proxy)
+            contents
             ForEach(parts) { part in
                 VStack(alignment: .leading, spacing: 7) {
                     Text(part.title).font(.title3.weight(.semibold)).foregroundStyle(Palette.part(part.part, scheme))
@@ -141,14 +163,12 @@ struct GuideCourseView: View {
                             Text(line).fixedSize(horizontal: false, vertical: true)
                         }
                     }
-                    Button("Back to the top") { withAnimation { proxy.scrollTo("guide-top", anchor: .top) } }
-                        .buttonStyle(.plain).font(.caption).foregroundStyle(.secondary)
                 }
                 .id(part.id)
+                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .scrollView).minY } action: { scroll.report(part.id, $0, order: parts.map(\.id)) }
                 .accessibilityIdentifier("guide-part-\(part.id)")
             }
         }
         .id("guide-top")
-        }
     }
 }

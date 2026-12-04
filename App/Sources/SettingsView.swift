@@ -37,6 +37,8 @@ struct SettingsView: View {
 
     private var tab: Tab { picked ?? startTab }
 
+    @StateObject private var guideScroll = GuideScrollState()
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
@@ -60,6 +62,7 @@ struct SettingsView: View {
                     .accessibilityIdentifier("tab-\(item.rawValue)")
                 }
             }
+            ScrollViewReader { proxy in
             ScrollView {
                 Group {
                     switch tab {
@@ -70,6 +73,9 @@ struct SettingsView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.trailing, 8)
+            }
+            .onAppear { guideScroll.proxy = proxy }
+            .overlay(alignment: .bottomTrailing) { backToTop }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             HStack {
@@ -558,6 +564,18 @@ struct SettingsView: View {
         }
     }
 
+    @ViewBuilder private var backToTop: some View {
+        if tab == .guide && guideScroll.away {
+            Button { guideScroll.go("guide-top") } label: {
+                Label("Back to the top", systemImage: "arrow.up").font(.caption.weight(.semibold))
+                    .foregroundStyle(.white).padding(.horizontal, 10).padding(.vertical, 6)
+                    .background(Palette.fill("settings"), in: Capsule())
+            }
+            .buttonStyle(.plain).padding(8)
+            .accessibilityIdentifier("guide-back-to-top")
+        }
+    }
+
     // MARK: How it works, What's new
 
     private func bullet(_ text: String, _ colour: Color) -> some View {
@@ -568,7 +586,7 @@ struct SettingsView: View {
     }
 
     private var guidePage: some View {
-        GuideCourseView(parts: GuideCourse.mac)
+        GuideCourseView(parts: GuideCourse.mac, scroll: guideScroll)
     }
 
     private var newsPage: some View {
