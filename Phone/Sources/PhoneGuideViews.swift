@@ -93,10 +93,29 @@ struct GuideCourseView: View {
     @State private var big: GuidePart?
     @Environment(\.colorScheme) private var scheme
 
+    private func contents(_ proxy: ScrollViewProxy) -> some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 10, alignment: .leading)], alignment: .leading, spacing: 4) {
+            ForEach(Array(parts.enumerated()), id: \.element.id) { index, part in
+                Button { withAnimation { proxy.scrollTo(part.id, anchor: .top) } } label: {
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Text("\(index + 1)").font(.caption.monospacedDigit()).foregroundStyle(.secondary).frame(minWidth: 16, alignment: .trailing)
+                        Text(part.title).font(.subheadline).foregroundStyle(PhonePalette.part(part.part)).multilineTextAlignment(.leading)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("guide-contents-\(part.id)")
+            }
+        }
+    }
+
     var body: some View {
+        ScrollViewReader { proxy in
         VStack(alignment: .leading, spacing: 22) {
             Text("Tap a picture to see it bigger. Numbered circles on a picture match the numbered lines.")
                 .font(.callout).foregroundStyle(.secondary)
+            contents(proxy)
             ForEach(parts) { part in
                 VStack(alignment: .leading, spacing: 7) {
                     Text(part.title).font(.title3.weight(.semibold)).foregroundStyle(PhonePalette.part(part.part))
@@ -123,9 +142,14 @@ struct GuideCourseView: View {
                             Text(line).fixedSize(horizontal: false, vertical: true)
                         }
                     }
+                    Button("Back to the top") { withAnimation { proxy.scrollTo("guide-top", anchor: .top) } }
+                        .buttonStyle(.plain).font(.caption).foregroundStyle(.secondary)
                 }
+                .id(part.id)
                 .accessibilityIdentifier("guide-part-\(part.id)")
             }
+        }
+        .id("guide-top")
         }
         .sheet(item: $big) { GuideBigView(part: $0) }
     }

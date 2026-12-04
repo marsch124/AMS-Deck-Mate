@@ -1542,6 +1542,11 @@ Only the key screen of the iPhone and iPad app changes; the Mac app is unchanged
 - Rule test `GuideCourseTests`: at most 8 lines a part (the signs and settings parts are lists), a line at most 170 characters, circles numbered 1, 2, 3 …, no more circles than lines, and "Change a key" stays among the first four parts.
 - What's new is unchanged in form. When a screen shown in a picture changes, run `Tools/guide-pictures.py` again and check the circles' places.
 
+## 157. Contents list in How it works (Mac 0.31 build 41; iPhone and iPad 0.39 build 45)
+- Before: the picture course (section 156) was one long page. Now: `GuideCourseView` starts with a contents list (21 rows on the Mac in two columns, 13 on the iPhone/iPad): the part's number, then its title in the part's heading colour. A click or tap scrolls to the part (`ScrollViewReader`, `.id(part.id)` per part, anchor top). Each row has the identifier `guide-contents-<part id>`.
+- Each part ends with a small "Back to the top" word that scrolls to the top of the course. No new mark, so "Signs in this app" is unchanged.
+- Rule test: every part id is non-empty and unique, so every contents row has a target.
+
 ## Appendix: the old "How it works" texts (versions up to 0.29 Mac / 0.37 iPhone & iPad)
 
 From 0.30 (Mac) / 0.38 (iPhone and iPad) the in-app guide is a short picture course; every detail lives here and in the sections above.

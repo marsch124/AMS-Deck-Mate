@@ -331,4 +331,20 @@ final class DeckScreenTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["guide-part-start"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any)["guide-part-change"].exists)
     }
+
+    func testHowItWorksHasAContentsList() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-sample"]
+        app.launch()
+        XCTAssertTrue(app.buttons["settingsButton"].waitForExistence(timeout: 10))
+        app.buttons["settingsButton"].tap()
+        app.buttons["tab-How it works"].tap()
+        let row = app.buttons["guide-contents-change"]
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        row.tap()
+        let part = app.descendants(matching: .any).matching(identifier: "guide-part-change").firstMatch
+        XCTAssertTrue(part.waitForExistence(timeout: 5))
+        sleep(1)
+        XCTAssertLessThan(part.frame.minY, app.frame.height * 0.5)
+    }
 }

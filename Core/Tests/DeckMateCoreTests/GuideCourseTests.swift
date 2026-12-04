@@ -23,4 +23,12 @@ final class GuideCourseTests: XCTestCase {
         XCTAssertLessThan(ids.firstIndex(of: "change") ?? 99, 4)
         XCTAssertTrue(ids.contains("signs"))
     }
+
+    func testEveryPartHasAUniqueIdForTheContentsList() {
+        for parts in [GuideCourse.mac, GuideCourse.phone] {
+            let ids = parts.map(\.id)
+            XCTAssertFalse(ids.contains(""))
+            XCTAssertEqual(Set(ids).count, ids.count)
+        }
+    }
 }

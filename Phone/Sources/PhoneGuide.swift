@@ -4,6 +4,10 @@ enum PhoneGuide {
     struct Release: Identifiable { let id: String; let date: String; let new: [String]; let changed: [String]; let fixed: [String] }
 
     static let releases: [Release] = [
+        Release(id: "0.39", date: "4 Dec 2026", new: [
+            "A contents list at the top of How it works. Before: the guide was one long page of 13 parts and you scrolled to find a part. Now: the first thing on the page is a list of all 13 parts, numbered 1 to 13, each title in its own heading colour; a tap on a title scrolls the page to that part.",
+            "Every part ends with a small \"Back to the top\" word; a tap scrolls back to the list."
+        ], changed: [], fixed: []),
         Release(id: "0.38", date: "4 Dec 2026", new: [
             "How it works is new, written from the beginning. Before: 23 parts of long paragraphs and no pictures. Now: 13 short parts, each with a picture of the real screen (invented values, day and night) and a few lines of one sentence each.",
             "It starts with your keys on the iPhone (tap, favourites, page dots, the green Mac dot, Explain, Settings), then Explain, how to change a key (on the Mac, in six steps, with the picture of Set up keys), the kinds of key, keys that ask first, keys that show things, favourites, several pages at once, the iPad on its side, Hubs and the navigation picture, Settings, connecting to your Mac and the signs.",

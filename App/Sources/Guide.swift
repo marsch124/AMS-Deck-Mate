@@ -4,6 +4,10 @@ enum Guide {
     struct Release: Identifiable { let id: String; let date: String; let new: [String]; let changed: [String]; let fixed: [String] }
 
     static let releases: [Release] = [
+        Release(id: "0.31", date: "4 Dec 2026", new: [
+            "A contents list at the top of How it works. Before: the guide was one long page of 21 parts and you scrolled to find a part. Now: the first thing on the page is a list of all 21 parts, numbered 1 to 21, each title in its own heading colour, in two columns; a click on a title scrolls the page to that part.",
+            "Every part ends with a small \"Back to the top\" word; a click scrolls back to the list."
+        ], changed: [], fixed: []),
         Release(id: "0.30", date: "4 Dec 2026", new: [
             "How it works is new, written from the beginning for someone who has forgotten everything. Before: 76 parts of long paragraphs (about 1,500 lines) with no pictures, so nobody could read it. Now: 21 short parts, each with one picture of the real screen (invented values, day and night) and a few lines of one sentence each.",
             "The first parts answer the questions you are most likely to ask: what a key is, what hold and double press do, and \"Change a key in six steps\" (open Set up keys, pick the page group, the page and the key, give it a title, an icon and a colour, choose what it does, Save).",
