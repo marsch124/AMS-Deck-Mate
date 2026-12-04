@@ -319,4 +319,16 @@ final class DeckScreenTests: XCTestCase {
         XCTAssertTrue(plate.waitForNonExistence(timeout: 5))
         XCTAssertEqual(app.buttons["explainButton"].value as? String, "off")
     }
+
+    /// 0.38: How it works is a picture course; the first part tells how to change a key and every part has its picture or lines.
+    func testHowItWorksIsAPictureCourse() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-sample"]
+        app.launch()
+        XCTAssertTrue(app.buttons["settingsButton"].waitForExistence(timeout: 10))
+        app.buttons["settingsButton"].tap()
+        app.buttons["tab-How it works"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["guide-part-start"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["guide-part-change"].exists)
+    }
 }

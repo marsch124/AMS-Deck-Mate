@@ -1533,3 +1533,1179 @@ Only the key screen of the iPhone and iPad app changes; the Mac app is unchanged
 - **Tests.** Small data tests in `FanKeysTests` for the time of a target, the wish ("cool:600", "cool:60"), the words and the 1 to 600 limit.
 - **Texts.** What's new Mac 0.29; How it works ("Switch key (on or off)", "Signs in this app"); this section.
 - **Not yet proven.** The 1 minute on real fans with AMS Fan Menu 0.7.x; the Stream Deck box.
+
+## 156. How it works as a picture course (Mac 0.30 build 40; iPhone and iPad 0.38 build 44)
+- Before: `Guide.sections` (76 parts) and `PhoneGuide.sections` (23 parts), long paragraphs, no pictures. Now: `GuideCourse.mac` (21 parts) and `GuideCourse.phone` (13 parts, six shared with the Mac) in Core (`GuideCourse.swift`); the old texts are the appendix at the end of this file.
+- A part (`GuidePart`): id, title, heading colour part, optional picture name, circles (`GuideMark`: number and place in points of the picture) and lines. The first as many lines as circles belong to the circles 1, 2, 3 …; the rest are plain lines.
+- Pictures: files `guide-<name>-day.png` and `-night.png`, 2 pixels a point. Mac ones are cut from the app's picture mode (`--snapshots`) by `Tools/guide-pictures.py` into `App/Resources/Guide` and `Phone/Resources/Guide` (invented values only). The `phone-*` pictures are simulator screenshots in sample mode (`-sample`).
+- Shown by `GuideCourseView` (Mac: `GuideViews.swift`; phone: `PhoneGuideViews.swift`). A click or tap opens the picture bigger. Tall phone pictures show 240 points wide.
+- Rule test `GuideCourseTests`: at most 8 lines a part (the signs and settings parts are lists), a line at most 170 characters, circles numbered 1, 2, 3 …, no more circles than lines, and "Change a key" stays among the first four parts.
+- What's new is unchanged in form. When a screen shown in a picture changes, run `Tools/guide-pictures.py` again and check the circles' places.
+
+## Appendix: the old "How it works" texts (versions up to 0.29 Mac / 0.37 iPhone & iPad)
+
+From 0.30 (Mac) / 0.38 (iPhone and iPad) the in-app guide is a short picture course; every detail lives here and in the sections above.
+
+### Mac app
+
+#### What this app is for
+
+- AMS Deck Mate drives your Stream Deck box with 15 keys straight over its cable. It needs no Elgato app and no subscription.
+- It lives in the menu bar at the top of the screen and has no Dock icon. It is for the Mac only.
+
+#### Not yet tried on the real box
+
+- Version 0.1 was built while the box was away. Driving the real box is therefore not yet tried.
+- The first real test is planned for January 2027. The keys on screen work without the box and can be used right away.
+
+#### The menu bar
+
+- Click the small icon to open the menu: "Show keys on screen", "Set up keys…", "Page group", "Settings…" and "Quit AMS Deck Mate".
+- Under "Page group" you choose "Automatic" or pin one page group by hand.
+- The top of the menu tells you what is going on: "Page group: <name>" with "(automatic)" or "(locked)", "iPhone: connected – <name>" or "iPhone: none connected", and a line about the box.
+- "Page group for <the app in front>" is a small list of your page groups and "None – use the default". Pick one and that page group shows by itself whenever that app is in front. The app is taken off any other page group, so it belongs to only one.
+
+#### Keys on screen
+
+- "Show keys on screen" opens a small floating window with the same 15 keys as the box. The shortcut is Control-Option-D.
+- A click does what pressing the box key does. The window does not take the keyboard away from the app you are working in.
+- It stays above other windows, you can drag it anywhere, and it remembers its place.
+- The top line shows the page group and page names and a button to set up keys. While "Set up keys" is open the floating keys step aside, and come back when you close it.
+- It works without the box, so you can use the keys on a Mac with no box plugged in.
+- Three choices in Settings, in the card "Keys on screen". "Show them": "Where I left them" or "At the mouse pointer".
+- At the mouse pointer, the keys appear under the pointer each time. Near the edge of the screen they move in until they are whole. The place you drag them to is not remembered then.
+- "Hide after a key is pressed" hides the keys after a click on a key that does something on the Mac. A key that only moves around leaves them open.
+- "Size": Small, Normal or Large. The window changes size at once.
+- Together: press Control-Option-D, the keys appear under the mouse, click one, and they are gone.
+- You can also use the keyboard. Right after the keys appear, 1 to 5 press the top row, Q W E R T the middle row and A S D F G the bottom row. These are the same places on every keyboard.
+- The left and right arrow keys, or Tab and Shift-Tab, change page. Escape hides the keys.
+- New in 0.10: Space or / (or the new magnifier in the top line) opens "Find a key". See the part "Find a key" below.
+- After a key that does something on the Mac, the keyboard goes back to the app you were in.
+- Since 0.4.1, while the keys on screen have the keyboard, each key shows its letter in a small round mark in its top-left corner: 1 2 3 4 5 on the top row, Q W E R T in the middle and A S D F G at the bottom.
+- The letters go away as soon as the keyboard goes back to the app you were in, after a key that does something on the Mac or after a click on the keys. So letters showing means typing works right now.
+- The letters show only on the keys on screen, not on the box, the iPhone or in Set up keys.
+- A key whose app, file, folder, Raycast command, folder page or page group is gone shows a small red mark in its corner.
+- Since 0.5, a key with a long-press action shows a small white dot in its top right corner. Hold the mouse button on it for half a second and the second action runs. Let go sooner and the usual action runs.
+- A key with a long-press action acts when you let go of the mouse button, so the Mac can tell a short click from a long one. All other keys act at once, as before.
+- New in 0.20: a key can have a double press too (see "Double press: a third action" below). Click twice within a third of a second (0.33 seconds) and the double-press action runs. A key with a double press shows a small white "×2" in its top right corner. Before: no key could have a double press, and two quick clicks were just two clicks.
+- A key with a double press waits a third of a second after one click, to see whether a second click follows. Every key without a double press still acts at once, as before.
+- New in 0.20: rest the mouse pointer on a key for one second and a small light plate says in words what that key does: "Click …", "Hold …" (only when holding does something else) and "Twice …" (only when the key has a double press). The plate stands over the other half of the keys, so it never covers the key you point at. Move the pointer away, or click, and it goes. Before: nothing showed. Nothing else about the keys on screen changed.
+- The favourites row is not shown on the keys on screen. It is for the iPhone and iPad.
+- New in 0.16: if another app already uses Control-Option-D, Settings › Keys on screen says in orange: "Control-Option-D is used by another app, so it does not work here. Use the menu bar icon to show the keys." Before: the shortcut simply did nothing.
+- New in 0.17: the three small buttons in the top line now read "Search", "Set up" and "Hide". Before: a magnifier, a gear and a cross, with no words. Hide has no cross any more, so the cross means "remove" only, in Set up keys.
+- New in 0.27: a click on a key with the light-grey ring in its bottom-left corner asks first: the key turns red and says "Sure?" with "Press again" under it, for 3 seconds. Click it again within the 3 seconds and it does its job. See "Keys that ask first: press again" below.
+
+#### The look of a key
+
+- A key is a flat coloured tile with a white hand-drawn icon and a short title.
+- Each kind has its own colour: apps wear the colour of their own icon (since 0.27, see below; before: all blue), links raspberry (since 0.28; before: teal), Raycast red, keyboard shortcuts purple, typed text amber, music and sound green, moving around grey-blue.
+- New in 0.28: a link key does not always wear raspberry. A link to one of your apps wears that app's colour; a link to a website wears the colour of the website's own icon (red for a video site). Raspberry is for a link with no icon yet, a site without an icon, or no internet. A Live key that shows nothing special wears the colour of the app it opens (Garmin keys, weather, Training today, Recent file).
+- A key that opens an app shows the app's own icon, unless you pick a hand-drawn one.
+- Since 0.9.3 a key can also show a picture of its own, for example an app's real icon, instead of a white drawing. This works for any key, also one that opens a web address or a file. The picture has rounded corners like an app icon and sits on the key's usual colour (links: raspberry since 0.28, before teal). If the picture file is gone, the key shows the usual drawing for what it does.
+- The pictures are files in the folder "Pictures" beside your keys. The AMS Apps Overview tool puts them there. There is no button to choose a picture in the app yet.
+- A key that opens an app and has no words of its own shows the app's name, for example Mail, Safari or Calculator. Words you write on a key always win. This is the same on the box, on the screen and on the iPhone.
+- There are 257 hand-drawn icons to pick from. Since 0.9.2 they include a house, arrows in all four directions, and window top half and bottom half next to the left half, right half and full window drawings. Since 0.9.4 there is also a drawer. Since 0.10 there are a microphone and a crossed-out microphone. Since 0.18 there is also a fan with three blades.
+- New in 0.10: timer keys are amber, switch keys and Apple Shortcut keys are purple, and an "Open app" key is coloured like any app key (blue until 0.26; since 0.27 the colour of its app). The microphone light is red while a microphone is in use and grey-blue while it is free.
+- New in 0.11: the five keys that show something at a glance put the value in large white words where the drawing normally is, with small words under it. See "Keys that show something at a glance" below. Next event and Desk are blue, Weather is teal, Due today is purple, Album cover is green, and Body Battery is green, amber or red by its number. New in 0.12: a glance key can also change its colour with its value. The five new kinds are Garmin number (teal), Mac at a glance (grey-blue), World clock (grey-blue), Sunrise and sunset (amber) and Free until (green or red, by your calendar).
+- New in 0.13: "On the Mac" keys are purple like shortcut keys. "Join the meeting" is blue, "Spotify playlist" is green, "Search for the copied text" is teal (since 0.28: raspberry), and "Counter" and "Stopwatch" are amber. Two new drawings to pick: an eject mark and a video camera, so there are 256 to choose from.
+- New in 0.14: "PARAGON" keys are purple, like shortcut keys. "Focus rounds (PomoTimer)" keys are amber while nothing runs, then red during a focus step, green during a pause or long break, and amber again during start-up, preparation and cool-down. "Due today" turns red when something is overdue. A "Spotify playlist" key shows the playlist's own cover once it is found.
+- New in 0.15: calmer colours. Red is kept for real trouble. The "Focus rounds" key is purple while you focus (before: red); the pause stays green, and start-up, preparation and cool-down stay amber. "Body Battery" is green from 50, teal from 25 to 49 (before: amber; since 0.28 that teal is the blue of the board app's icon) and amber below 25 (before: red). "Stress today" is green when resting, teal when low or medium (medium was amber) and amber when high (before: red). "Resting pulse" shows no colour from 5 beats over your usual (before: amber) and amber from 8 over (before: red). Red stays for: Mac very busy, Mac battery low, free space low and a PARAGON task overdue. A number the watch has not renewed for more than 3 hours turns grey-blue (see "Garmin number key").
+- New in 0.16: darker amber and green, so the white words are easier to read. Amber went from 0.73 / 0.47 / 0.06 to 0.62 / 0.38 / 0.04, and green from 0.18 / 0.61 / 0.31 to 0.14 / 0.52 / 0.26. The buttons in Settings use the same green, so they are a little darker too. The headings are as before.
+- New in 0.16: "Breathing pacer" is green, like the music keys. "Progress bar" is purple while a focus round runs and amber for a timer. "Now on my plan" is purple, like the other PARAGON keys. An "Often used" key wears the colour and picture of the key it stands for. A Weather key that is more than 2 hours old turns grey-blue (see "Weather key").
+- New in 0.27: app keys look like their app. Before: every key that opens an app was the same blue, the colour for "Apps", with the app's icon in the middle. Now: such a key takes the main colour of its app's own icon. The Mac reads that colour from the icon by itself; nobody picks it by hand. A green icon gives a green key, a lilac icon a dark lilac key, a dark blue icon a dark blue key. The same goes for a key that shows an app's own picture (see "Since 0.9.3" above) and for a Raycast key that shows its extension's icon: a music player's green logo gives a dark green key. The box, the keys on the Mac screen and the iPhone and iPad all show it. Blue no longer means "app" on its own.
+- New in 0.27, how the colour is made to fit: a light colour is made deeper, so the white name stays easy to read. A green-blue (teal) colour is moved to a true green or a true blue. (In 0.27 teal stayed the colour of links; since 0.28 links are raspberry and teal is gone from the keys.) An icon with almost no colour (black and white) gives a dark graphite key. A key with a colour of its own, set in Set up keys, keeps its own colour. Keys with a drawn mark (the fan keys, the Live figures and the Do keys) keep the colours they had.
+- New in 0.27: in Settings, part "Keys", there is a choice "App keys": "App colour" (the standard, as described above) or "Whole icon". With "Whole icon" the app's icon fills the whole key and the name stands on a dark strip at the bottom of it. The choice changes the box, the keys on the Mac screen and the iPhone and iPad together. See "Settings" below.
+- New in 0.27: a key that asks first shows a small light-grey ring in its bottom-left corner. See "Keys that ask first: press again" below.
+
+#### Set up keys
+
+- Open it from the menu. Page groups are on the left, under "Page groups": add ("Add a page group"; the new one is named "New page group"), rename, delete, make default, and "Use with apps".
+- New in 0.17: the two look-alike "+" buttons now have words. The one beside "Page groups" reads "+ Page group" and the one after the page names reads "+ Page". Before: both were just a "+".
+- New in 0.10: the + beside "Page groups" now opens a small list: "Empty page group" and four ready-made ones. See "Ready-made page groups" below. Under the page's buttons there is also "Add an “Open apps” folder". See "Open app keys" below.
+- New in 0.11: six more kinds under "What it does": "Next event", "Weather", "Due today", "Album cover", "Body Battery" and "Desk". The Weather key has a field for the town, and the Desk key has the button "Take the desk as it is now" and a list of the apps it holds.
+- New in 0.12: five more kinds under "What it does": "Garmin number", "Mac at a glance", "World clock", "Sunrise and sunset" and "Free until". Garmin number and Mac at a glance have a list to pick the number from. World clock and Sunrise and sunset have a field for the town.
+- New in 0.13: six more kinds under "What it does": "On the Mac", "Join the meeting", "Spotify playlist", "Search for the copied text", "Counter" and "Stopwatch". "On the Mac" has a list of six choices. "Spotify playlist" has a field for the link, and "Search for the copied text" has a list of five search sites. "Switch (on or off)" has a fourth choice, "Keep the Mac awake".
+- New in 0.14: two more kinds under "What it does": "PARAGON" (a menu of four choices: Inbox, Next task, Task from the copied text, Quick note) and "Focus rounds (PomoTimer)" (a menu of five ready-made plans, and a button to read your own templates). "Quit all apps" now fills its list "Stays open" for you, with a button "Take the apps open now".
+- New in 0.15: "What it does" is now a button that opens a list with a search field on top and the 42 kinds under 8 coloured headings: Open, Type and press, Music and sound, Time, At a glance, On the Mac, Moving around and Nothing. Before: one long menu of 42 lines. Type a few letters and the list shrinks; a few other words work too, for example "countdown" finds Timer. Return takes the first kind shown. Escape closes the list.
+- New in 0.15: drop it on a key. See "Drop it on a key" below.
+- New in 0.16: three more kinds under "What it does", so now 45: "Breathing pacer" and "Progress bar (part of a row)" under Time, and "Often used key" under Open. PARAGON has a fifth choice, "Now on my plan". See "Breathing pacer key", "Progress bar across keys", "Often used keys" and "Now on my plan" below.
+- New in 0.16: wrong input is said at once. A link key with text that is neither a file nor a web address (for example it has a space) gets a red line: "This is not a web address or a file. Check it for spaces, or choose a file with the button." The key counts as broken. A bare name like "example.com" gets a grey note that it opens as https://example.com.
+- New in 0.16: a town (Weather, World clock, Sunrise and sunset) is looked up when you leave the field, press Return or Save. A town that is not found says in red "Town not found. Check the spelling." A found one says in grey, for example "Lisbon, Portugal". With no internet nothing is shown. A Spotify playlist text that is no Spotify link says in red "This is not a Spotify link. In Spotify choose Share › Copy link, then paste it here." An empty field still says "No Spotify link yet".
+- New in 0.16: the red close button of Set up keys asks "Save the changes to this key?" when a key is half edited. Save, Don't save, or Cancel, which keeps the window open.
+- New in 0.16: "All pages" has a button "Save as PDF…". See "Save your keys as a PDF" below. The menu bar menu has "New key from…" (see below), and Settings › Key use can suggest a key (see "The deck suggests a key").
+- New in 0.16: under the page's buttons, next to "Add an “Open apps” folder", there is "Add an “Often used” folder". The ready-made list under the + beside "Page groups" has a fifth page group, "My AMS apps" (see below). In the column of page groups, under "Use with apps", a page group can have hours (see "Hours for a page group").
+- In the middle are the 15 keys, with the pages and folders of the page group above them. You can add and delete pages.
+- Since 0.5, "All pages" (top right of the Keys column) shows every page group with every page and folder as a small picture of its 15 keys. Under each picture are its name and the number of keys; a folder has the folder mark; the page you are editing has a coloured frame. Click a page to open it for editing. "Back to the keys", or Escape, goes back.
+- Click a key to edit it on the right: Title, Icon, Colour and "What it does". For a key that shows a picture, the Icon button says "Own picture". Picking a drawing, or "Automatic", replaces the picture.
+- New in 0.24: beside the Icon there is a "Colour" well (Apple's colour picker). Pick a colour and the key wears it on the box, on the screen and on the iPhone and iPad. The small button "Kind's colour" puts the colour of its kind back. Keys whose colour already says something (the microphone light, Weather, Due today, PARAGON, Training today, Steward: to decide, Focus rounds, Body Battery, the Garmin numbers, Mac at a glance, World clock, Free until and the progress bar keys) show no colour well and keep their colour.
+- Every edit has Cancel and Save. Escape is Cancel.
+- "Clear key" empties a key. "Try it" runs the key.
+- Move keys by dragging: drop a key on another place to move it there, or to swap with the key that is there. Drop a key on a page chip at the top to send it to that page, to the same place. A key already there swaps. A folder key takes its folder along.
+- Copy and paste: with a key picked, Command-C copies it and Command-V pastes it. The pasted key replaces the picked one. This works when you are not typing in a text field.
+- "Duplicate page" (beside Delete page) copies the page and its folders. The copy is named "… copy". "Duplicate page group" (beside Make default) copies the page group. The copy belongs to no app yet.
+- Undo and Redo: Command-Z and Shift-Command-Z, or the two buttons in Set up keys. They go back through the last 30 changes for as long as the app runs. The safety copies on disk stay as before.
+- A broken key has a red mark in its corner, on the screen and in Set up keys. Pick it and one line tells you what is missing.
+- Since 0.5, under "What it does" there is a second picker, "Long press". See "Long press: a second action" below. Under the 15 keys there is a row "Favourites" of 5 places. See "The favourites row" below. New in 0.20: right under "Long press" there is a third picker, "Double press". See "Double press: a third action" below. Its note in the check for broken keys starts with "Double press:".
+- New in 0.19: the window is taller and nothing is cut off. Before: it was 620 points high, but the middle column had grown taller than that, so the top of the left column (the name of the first page group) and the first line of the right column were cut off under the title bar, and the bottom line with Undo, Redo and Done was pushed out of the window. Now: the window is up to 840 points high (never taller than the screen allows; 789 on this MacBook as its screen is set today), everything starts at the top, the bottom line with Undo, Redo and Done is always in sight, and the left and middle columns scroll by themselves if a screen is too small for them.
+- New in 0.19: in the left column, under each page group's settings, there is a box "Several pages at once". See "Choose which pages show together" below.
+- New in 0.26: in the page group's settings there is a switch "Hub — a start screen". It marks the page group as a Hub. See "Hubs: start screens" below.
+- New in 0.27: in the key's settings on the right there is a checkbox "Ask first — press again to do it". It is on by itself for Quit all apps, Empty the bin, Eject all disks, Lock the Mac, the Switch key "Keep the Mac awake" and Raycast's "Hide all apps". Turn it off to make such a key act at once. Turn it on for any other key to make it ask first. Before: only Quit all apps, Empty the bin and Eject all disks had a tick "Ask first", and it opened a window. See "Keys that ask first: press again" below.
+
+#### Choose which pages show together
+
+- New in 0.19. An iPad on its side can show 4 pages at once (2 above, 2 below) and an iPhone 2 side by side. This is the setting "Several pages at once" in the iPhone and iPad app. Before: only the app decided which pages. The page you were on always came first (top left), then the next pages of the page group in their order, going round, then the group's folders. So a tap on a page in the navigation picture moved that page to the top left and shuffled the other three. You could not place pages yourself.
+- Now: in Set up keys, in the left column under each page group's settings, the box "Several pages at once" has four places, numbered 1 to 4. 1 is top left, 2 is top right, 3 is bottom left and 4 is bottom right, as on an iPad on its side. An iPhone shows places 1 and 2.
+- You drag a page, or a folder, from the row of pages above the keys into a place. Dropping on a place that is taken replaces what was there. Dragging from one place to another swaps the two. The small cross in the corner of a place empties that one place. The button "Let the app choose" empties all four places, and then everything is as before.
+- Each page group has its own four places. They are saved with the keys. An empty place says "The app chooses" under it.
+- The rule: pages you placed always show in their places. Going to one of them (a tap in the navigation picture, a folder key, Back) changes nothing on the screen except which one is "the page you are on". Places you left empty are filled by the app as before, starting with the page you are on.
+- When all places are taken and you go to a page that is not one of them, that page shows in place 1 for the moment. Your own page comes back there as soon as you go to one of your placed pages again.
+- A page or folder that is gone no longer counts: its place is empty. The box, if it is plugged in, and the keys on screen on the Mac still show just the first page. The iPhone and iPad app 0.31 showed the name of the page you are on in blue; since 0.36 the page you are on is shown by a bold name and a thicker frame (see the iPhone and iPad guide).
+
+#### Long press: a second action
+
+- Every key can have a second action that runs when you hold it. Set it in Set up keys: pick the key, and under "What it does" use the picker "Long press". Choose Nothing, or anything a key can do except "Folder of keys", and fill it in like the normal action.
+- A key with a long-press action shows a small white dot in its top right corner: on the box, on the keys on screen and on the iPhone and iPad.
+- Hold the key for half a second (0.5 seconds). On the iPhone and iPad a long press gives a stronger buzz. On the Mac's keys on screen, hold the mouse button. On the box, hold the key.
+- A long press on a key that has no second action does the usual thing, as if you had tapped.
+- New in 0.13: on a Counter key or a Stopwatch key, a long press sets it back to 0. It needs no setting, and the key shows no white dot for it. If you give such a key a long press of your own, that one runs instead.
+- On the box and on the Mac's keys on screen, a key with a long-press action acts when you let go: the usual action if you let go early, the second action if you are still holding after half a second. All other keys act at once, as before.
+- A long-press action that is broken (for example its app is gone) shows the red corner. In Set up keys the reason starts with "Long press:".
+- New in 0.20: the white dot keeps its one meaning, hold. A key with a double press shows a different mark, "×2", beside it. A key can have both. The long press still works on a key that has both: hold it for half a second.
+- Not yet tried on the real box. The box is away until January 2027.
+- New in 0.27: if the long-press action is one that asks first (for example Quit all apps), holding the key does not do it at once. The key turns red and says "Sure?" with "Press again" under it for 3 seconds, and the second press does that action. See "Keys that ask first: press again".
+
+#### Double press: a third action
+
+- New in 0.20. Every key can have a third action that runs when you press it twice. Before: a key had its usual action and, since 0.5, a long press. Now: a double press as well.
+- Set it in Set up keys: pick the key, and right under "Long press" at the bottom of the right column there is "Double press". It offers the same list of things a key can do, and the same fields. "Nothing" means no double press, and that is how every key is at first. No key of yours has a double press yet.
+- A key with a double press shows a small white "×2" in its top right corner, to the left of the place of the long-press dot: on the box, on the keys on screen and on the iPhone and iPad. The dot still means only "hold". A key can have both, the "×2" and the dot side by side.
+- How to press it: two presses within a third of a second (0.33 seconds). It works on the Stream Deck box's keys, on a click on the keys on screen, on a tap on the iPhone and iPad (the 15 keys and the favourites), and by a link (see "Press keys from Raycast and by link"). While the keys on screen take the keyboard, the key's letter typed twice within a third of a second counts too.
+- The price, said plainly: a key that has a double press waits a third of a second after one press, to see whether a second press follows, and only then does its usual thing. Every key without a double press acts at once, exactly as before. On the box and with the mouse the wait starts when you let the key go.
+- A double press on a key without one is two presses, one after the other, as before.
+- Favourites can have a double press too. So can a key that only moves around (a page, a folder or a page group key).
+- A double-press action that is broken (for example its app is gone) shows the red corner. In Set up keys the reason starts with "Double press:".
+- Your keys file was not changed by this, and files from before are read as they are. Not yet tried: the double press on the real box, and a real finger double-tapping on the iPhone or iPad with this Mac.
+- New in 0.27: if the double-press action is one that asks first, the double press shows "Sure?" and "Press again" as well, and the second press does that action. See "Keys that ask first: press again".
+
+#### Keys that ask first: press again
+
+- New in 0.27. Before: Quit all apps, Empty the bin and Eject all disks asked on the Mac in a window (unless set to "without asking"). Every other key acted at once. Now: any key can ask first, and the question is on the key itself, on every screen the key is on.
+- The sign: a key that asks first shows a small light-grey ring in its bottom-left corner. Press it once. It turns red and says "Sure?" with "Press again" under it, for 3 seconds. Press it again within the 3 seconds and it does its job. If you wait, it goes back to its usual look and nothing happens.
+- It works the same on the Stream Deck box, on the keys on the Mac screen, on the iPhone and iPad (it needs the iPhone and iPad app 0.36 for the look) and on the favourites. It also works for a long press or a double press whose action asks first: the second press then does that action.
+- These keys ask first by themselves: Quit all apps, Empty the bin, Eject all disks, Lock the Mac, the Switch key that lets the Mac sleep or keeps it awake (it says "May sleep" or "Awake"), and Raycast's "Hide all apps".
+- Any other key can be set to ask first: in Set up keys, pick the key and tick the new checkbox "Ask first — press again to do it". Turn the checkbox off on one of the keys above and that key acts at once.
+- Changed for Quit all apps, Empty the bin and Eject all disks: after "press again" they no longer ask again in a window on the Mac. One question is enough. A press that comes in by a link (from Raycast or a web link) still asks in the window on the Mac, as before.
+- The ring and the red "Sure?" key come from the Mac: the iPhone and iPad need this Mac at 0.27 to show them. Not yet tried on the real box.
+
+#### What a key says it does
+
+- New in 0.20. Every kind of key now has words that say what it will do, for example "Opens Safari", "Presses ⌘N", "Fans: Cool for 10 minutes" or "Goes to the page “Money”". Before: nothing said it, and you had to remember or open Set up keys. Up to three lines per key: a tap (on the Mac a click), a hold (only when holding does something else) and twice (only when the key has a double press).
+- On the Mac's keys on screen: rest the mouse pointer on a key for one second. A small light plate over the other half of the keys says "Click …", "Hold …" and "Twice …". Move the pointer away, or click, and it goes.
+- On the iPhone and iPad (app 0.32) the same words show with the new "Explain" button. The Mac sends them, so the button only shows while the phone is connected to a Mac with 0.20 or later. With an older Mac the button is not there. With an iPhone or iPad app 0.31 and this Mac, everything works, and the phone has no Explain button.
+
+#### The favourites row
+
+- 5 keys that stay in place on every page and in every page group. They show only on the iPhone and iPad, as a row under the 15 keys.
+- Set them up on the Mac in Set up keys: under the 15 keys there is a row "Favourites" of 5 places. Click one and edit it like any key: title, icon, what it does, and a long press too.
+- A favourite can be anything except a folder or Back. Copy and Paste work on favourites. Dragging does not.
+- A favourite that moves to another page or page group moves the place of the iPhone or iPad when it has its own keys, and otherwise the Mac's place.
+- The favourites are not shown on the box, which has 15 keys, nor on the Mac's keys on screen.
+- On the iPhone and iPad, Settings has a switch "Favourites row" (on at first). The row only shows when at least one favourite is set.
+- They need Mac 0.5 and iPhone and iPad 0.7.
+
+#### Broken keys and "Check keys"
+
+- A key is broken when its app, file or folder, Raycast extension, folder page or page group is gone. It gets a red mark in its corner.
+- In Settings, "Check keys" has the button "Check all keys". It lists every broken key as "Page group · Page · key: reason".
+- Fix a broken key in Set up keys: pick it and choose again what it does.
+
+#### What a key can do
+
+- Open an app. Open a link or a file: web pages, folders and files.
+- Raycast: run a Raycast command. Keyboard shortcut: press the keys to record them.
+- Type text. Music and sound: play or pause, next, previous, volume up, volume down, mute.
+- Folder of keys opens another page of keys, and Back returns. Next page and Previous page move between pages.
+- Switch page group changes the page group. Several things in a row runs steps one after another, a third of a second apart, unless you put a "Wait" step between two of them (since 0.10). See "Several things in a row and Wait".
+- Since 0.10, six more kinds: "Timer", "Switch (on or off)", "Run an Apple Shortcut", "List to pick from", "Open app" and "Microphone light". That makes 23 kinds of key, instead of 17. See the parts after "Recent file key".
+- Since 0.11, six more kinds: "Next event", "Weather", "Due today", "Album cover", "Body Battery" and "Desk". That makes 29 kinds of key, instead of 23. See the parts after "Ready-made page groups".
+- Since 0.12, five more kinds: "Garmin number", "Mac at a glance", "World clock", "Sunrise and sunset" and "Free until". That makes 34 kinds of key, instead of 29. See the parts after "Body Battery key".
+- Since 0.13, six more kinds: "On the Mac", "Join the meeting", "Spotify playlist", "Search for the copied text", "Counter" and "Stopwatch". That makes 40 kinds of key, instead of 34. "Switch (on or off)" also has a new choice, "Keep the Mac awake". See the parts after "Desk key".
+- Since 0.14, two more kinds: "PARAGON" and "Focus rounds (PomoTimer)". That makes 42 kinds of key, instead of 40. "Due today" now counts PARAGON tasks. See "PARAGON keys" and "Focus rounds key" after "Stopwatch key".
+- Since 0.15, the 42 kinds are not a long menu any more: "What it does" opens a list with a search field and 8 coloured headings. "Garmin number" has seven numbers to pick from, instead of five.
+- Since 0.16, three more kinds: "Breathing pacer", "Progress bar (part of a row)" and "Often used key". That makes 45 kinds of key, instead of 42. PARAGON has a fifth choice, "Now on my plan". See the parts after "PARAGON keys".
+- Since 0.23, one more kind: "Training today", in the same group as the PARAGON kinds. It shows today's training session from AMS Triathlon Training. See "Training today key" after "PARAGON keys".
+- Since 0.25, one more kind: "Steward: to decide", in the group "At a glance" beside "Training today". It shows how many bank rows wait in AMS Financial Steward's To decide. See "Steward: to decide key" after "Training today key".
+- Since 0.7, two more: "Recent app" (the app you used before the one in front) and "Ask AI (copied text)" (opens Raycast AI Chat with your copied text). See the next two parts.
+- Since 0.8, two more: "Last copied text" and "Recent file". See the two parts after "Ask AI about copied text".
+- Nothing leaves the key empty.
+- Since 0.5, every key can have a second action on a long press, and 5 favourite keys stay on every page for the iPhone and iPad.
+
+#### Recent app key
+
+- New in 0.7. In Set up keys, under "What it does", choose "Recent app" and then 1st, 2nd or 3rd.
+- The key shows the icon and name of an app you used before the one in front. 1st is the app you used just before this one, 2nd is the one before that, 3rd the one before that.
+- The picture changes by itself as you switch apps, on the box, on the keys on screen and on the iPhone and iPad. Press the key and that app comes forward.
+- Deck Mate's own windows never count as an app you used.
+- The list is remembered when the Mac restarts.
+- Until enough apps have been used, the key shows a clock drawing and the word "Recent" in the plain app blue, because it has no app of its own yet.
+- Put three of them side by side, set to 1st, 2nd and 3rd, and you have your last three apps.
+
+#### Ask AI about copied text
+
+- New in 0.7. In Set up keys, under "What it does", choose "Ask AI (copied text)".
+- Press the key and Raycast AI Chat opens with the text you copied last already filled in. The key is Raycast red, with an AI drawing and the title "Ask AI".
+- If nothing is copied, or you copied a picture, AI Chat just opens.
+- Very long text is cut at 4,000 characters.
+- New in 0.15: a copy that a password manager marked as secret is not used. Before: it was sent to AI Chat like any other text. Now: AI Chat just opens, with nothing filled in.
+- Not yet tried against the real Raycast. This is a first version: if the text does not arrive in AI Chat, tell me.
+
+#### Last copied text key
+
+- New in 0.8. In Set up keys, under "What it does", choose "Last copied text" and then 1st, 2nd or 3rd.
+- 1st is the text copied just before the current one, 2nd the one before that, 3rd the one before that. The key shows the first words of that text, up to 18 letters.
+- Press the key and that text is pasted where your cursor is. It also becomes the text you copied last, so pressing Command-V does the same.
+- Deck Mate remembers your last 4 copied texts: the current one and three before it. They are kept in memory only. They are never written to a file and are gone when the app quits.
+- A copy that a password manager marks as secret is skipped, so passwords never show on a key. Since 0.15 the keys "Search for the copied text", "Ask AI" and PARAGON "Task from the copied text" skip such copies too.
+- Deck Mate only watches what you copy while at least one such key exists in your setup.
+- It needs the same one-time Accessibility yes as "Type text".
+- The key is amber, like the other keys that type text.
+- On the iPhone and iPad the key shows too, drawn by the Mac. The first words of a copied text are visible on the key.
+- New in 0.9: a fourth choice, "A list to pick from". The key shows a clipboard drawing and the words "Copied texts".
+- Press it and a small list opens at the mouse pointer on the Mac. It shows your earlier copied texts, up to three, each with its first 60 letters.
+- Click one and it is pasted where your cursor is, exactly like the 1st, 2nd and 3rd keys.
+- Click anywhere else, press the key again, or wait 10 seconds, and the list goes away.
+- Pressed from the iPhone, iPad or the box, the list also opens on the Mac, because the choice is made with the mouse.
+
+#### Recent file key
+
+- New in 0.8. In Set up keys, under "What it does", choose "Recent file" and then 1st, 2nd or 3rd.
+- 1st is the file you opened last, 2nd the one before that, 3rd the one before that. The key shows the name of the file. Press it and the file opens.
+- The list comes from the Mac's own record of opened files. Only the last 7 days count, and only files in your home folder. Folders, apps, hidden files and anything in the Library folder are left out.
+- Deck Mate only looks this up while at least one such key exists in your setup.
+- The key wears the colour of the app that opens the file (since 0.28; before: teal, like the other keys that open files and links). Until there is a file for its place, it shows "Recent file".
+- On the iPhone and iPad the key shows too, drawn by the Mac.
+
+#### Timer key
+
+- New in 0.10. In Set up keys, under "What it does", choose "Timer" and pick the minutes: 1, 2, 3, 5, 10, 15, 20, 25, 30, 45 or 60.
+- Press the key and the timer starts. Changed in 0.16: the key counts in whole minutes. While more than 60 seconds are left it says for example "21 min" ("75 min" for an hour or more), at exactly one minute "1:00", and only in the last minute it counts seconds, for example "0:59". Before: it counted every second, for example "4:59". Press again and it stops.
+- When the time is up, the Mac plays one soft sound ("Glass", a little quieter than before) and the key says "Done" for one minute, or until you press it. Before 0.16 the sound played twice, 1.2 seconds apart. The end and the word "Done" come on time, as before. A focus round makes no sound in Deck Mate (PomoTimer plays its own). The stopwatch keeps its seconds.
+- A key without a title shows "5 min" (or whatever minutes you picked). Words you write on a key win.
+- Two keys with the same minutes are the same timer: start one and the other counts down too.
+- The key is amber. The countdown shows on the box, on the keys on screen and on the iPhone and iPad.
+- A timer is forgotten when Deck Mate quits.
+
+#### Switch key (on or off)
+
+- New in 0.10. In Set up keys, under "What it does", choose "Switch (on or off)". It has three choices, since 0.13 a fourth, "Keep the Mac awake", since 0.18 three more, "Fans: Automatic", "Fans: Cool" and "Fans: Full", since 0.21 an eighth, "Fans: chip temperature", and since 0.22 a ninth, "Fans: fan speed", and since 0.29 two more, "Fans: Cool for 1 minute" and "Fans: Full for 1 minute". That makes eleven.
+- New in 0.13: "Keep the Mac awake". While it is on, the Mac and its screen do not go to sleep by themselves. Press again to switch it off. It is off again after AMS Deck Mate quits or the Mac restarts. Without a title the key says "Awake" or "May sleep".
+- "Dark mode" switches the Mac between light and dark. The first time, the Mac asks once whether Deck Mate may control "System Events". Choose Allow.
+- "Mute the sound" mutes and unmutes the Mac.
+- New in 0.18: fan keys. "Fans: Automatic", "Fans: Cool" and "Fans: Full" set the fan speed of your MacBook. For this you need AMS Fan Menu (version 0.2 or newer; since 0.19 version 0.3.1 or newer) on this Mac. Deck Mate never touches the fans itself. It only asks AMS Fan Menu.
+- A press asks AMS Fan Menu for that choice. Automatic: the Mac runs the fans itself. Cool: a middle speed. Full: top speed. The speeds are the ones set in AMS Fan Menu.
+- If AMS Fan Menu is not open, the press opens it first and asks about a second and a half later. If it is not installed, the press does nothing and the note says "AMS Fan Menu is not on this Mac". After a press the note says, for example, "Fans: Cool". Set up keys also marks a fan key as a key that cannot work while AMS Fan Menu is not on this Mac.
+- The fan key of the choice that is on right now shows the small switch mark filled. The other fan keys show it as an outline. It is the same mark as on every switch key. Filled means on, outline means off.
+- The keys follow AMS Fan Menu within a moment (about two seconds at most). That is also so when you change the choice in the Fan Menu panel, or when Fan Menu changes it by its own rules (on battery, a timed choice running out, too hot, sleep). If Fan Menu is on a choice that has no key (Quiet, My speed, Follow temperature), no fan key is filled.
+- One difference from the other switches: a second press on a fan key that is already on changes nothing. To leave Cool, press Automatic (or Full).
+- New in 0.19: Cool and Full last 10 minutes. The Cool key and the Full key ask AMS Fan Menu for 10 minutes. After 10 minutes AMS Fan Menu gives the fans back to the Mac by itself and its choice goes to Automatic, so the Automatic key shows the filled switch mark again. Before (0.18): Cool or Full stayed on as long as the "For" line in AMS Fan Menu said, and with its usual pick "Until I change" that meant for good. The Automatic key is unchanged and has no time.
+- A second press on the same Cool or Full key starts the 10 minutes afresh. For this you need AMS Fan Menu 0.3.1 or newer. With an older AMS Fan Menu the Cool and Full keys do nothing.
+- New in 0.29: a double press on the Cool or Full key gives 1 minute. Before: the Cool and Full keys always asked AMS Fan Menu for 10 minutes and had no double press. Now: a single press still asks for 10 minutes, and a double press (two clicks within a third of a second) asks for 1 minute. After the minute AMS Fan Menu gives the fans back to the Mac (Automatic), as after 10 minutes. The two keys show the small white "×2", and a single press on them waits a third of a second, as on every key with a double press.
+- New in 0.29: in Set up keys, "Switch (on or off)" also offers "Fans: Cool for 1 minute" and "Fans: Full for 1 minute". Pick one as the double press of a key (under "Double press"), or as a key of its own: such a key reads "Cool 1 min" or "Full 1 min" while it is off, and the minutes left while it is on. A fan key can ask for whole minutes from 1 to 600; Set up keys offers 10 and 1. For the 1 minute you need AMS Fan Menu 0.3.1 or newer; an older one does nothing.
+- New in 0.20: the fan key that is on shows the minutes left. Before (0.19): the Cool and Full keys always read "Cool 10 min" and "Full 10 min", whether they were on or off. Now: the key of the choice that is on shows what is left, for example "Cool · 8 min", and in the last minute "Cool · <1 min". Whole minutes, rounded up, the same count AMS Fan Menu shows. The key of a choice that is off still reads "Cool 10 min" or "Full 10 min": that is what a press gives.
+- A choice that is on with no end (set in AMS Fan Menu itself with "Until I change") reads just "Cool" or "Full". "Automatic" never shows minutes.
+- The key is drawn again when the minute changes, not every second. Deck Mate still looks at AMS Fan Menu's note every 2 seconds, as before, and at once when AMS Fan Menu says it changed. A fan key with a title of your own keeps that title: the live words only show on a key without a title. This needs AMS Fan Menu 0.3.1 or newer, as before; AMS Fan Menu itself did not change. The iPhone and iPad need no update for this: the Mac draws the keys.
+- A fan key is purple like every switch key. Its drawing is a fan with three blades, the same as AMS Fan Menu shows in the menu bar. Without a title it says "Automatic", "Cool 10 min" or "Full 10 min" while the choice is off (before 0.19: "Cool" and "Full"), and while it is on, the minutes left, for example "Cool · 8 min" (since 0.20). In Set up keys the picker and the Raycast commands read "Fans: Cool for 10 minutes" and "Fans: Full for 10 minutes".
+- The iPhone and iPad app need no update. The Mac draws the keys, so the fan keys show and work there by themselves.
+- New in 0.22: "Fans: fan speed". Like the chip key, this key is not a switch: it shows how fast the Mac's fans turn, in turns per minute, live, for example "Fans 1,650". With two fans it shows the faster one. "Fans off" means every fan stands still. "Fans –" means there is no fresh reading (AMS Fan Menu is not running, is older than 0.6, or its note is more than 30 seconds old). A press opens the large graph window of AMS Fan Menu (it opens AMS Fan Menu first if it is not running), the same as the chip key. It has no long press of its own. It is purple like every switch key and shows no switch mark, because a speed is not on or off.
+- New in 0.21: "Fans: chip temperature". This key is not a switch: it shows the Mac's chip temperature in whole degrees, live, for example "Chip 56°". A press opens the large graph window of AMS Fan Menu (it opens AMS Fan Menu first if it is not running). It needs AMS Fan Menu 0.6 or newer on this Mac, which writes the temperature down every 5 seconds. Without it, or when AMS Fan Menu is not running, the key reads "Chip –" (and a press still asks for the graph). It has no long press of its own. Deck Mate looks every 2 seconds and draws the key again only when the whole degree changes. It is purple like every switch key and shows no switch mark, because a figure is not on or off.
+- "Two things in turn": you set what happens when it goes on and what happens when it goes off. The key remembers which one it is, also after a restart.
+- The key shows a small switch mark in its top-left corner: filled when on, an outline when off. On a fan key, filled means this fan choice is on right now.
+- A key without a title says "Dark" or "Light", "Muted" or "Sound on", "On" or "Off".
+- Dark mode and mute follow the Mac also when you change them somewhere else. Mute follows within about two seconds.
+- The key is purple.
+- New in 0.27: the key "Keep the Mac awake" (the one that says "May sleep" or "Awake") asks first by itself: the first press shows "Sure?" and "Press again" for 3 seconds. Before: it switched at once. Turn off "Ask first — press again to do it" in Set up keys to have it switch at once again.
+
+#### Apple Shortcut key
+
+- New in 0.10. In Set up keys, under "What it does", choose "Run an Apple Shortcut".
+- Pick one of the Shortcuts from the Shortcuts app in a list ("Pick a Shortcut…"), or type its name.
+- Press the key and that Shortcut runs. The key is purple.
+- A key with no Shortcut picked gets the red corner "No Shortcut picked".
+- New in 0.16: when a Shortcut fails, the key says so like any failed press, for example "The Shortcut “X” was not found", or "… did not finish" or "… could not be started". Before: no word.
+
+#### List to pick from
+
+- New in 0.10. In Set up keys, under "What it does", choose "List to pick from". One key opens a small list at the mouse pointer.
+- Each entry has a name and does one thing: open an app, open a link or a file, run Raycast, press a keyboard shortcut, type text, music and sound, or run an Apple Shortcut.
+- Click an entry to run it. A click anywhere else, a second press of the key, or ten seconds puts the list away.
+- Tapped on the iPhone or iPad, the list shows on the Mac, because the choice is made with the mouse.
+- An entry without a name shows what it does.
+
+#### Open app keys
+
+- New in 0.10. In Set up keys, under "What it does", choose "Open app" and pick 1st to 15th. The key stands for one of the apps that are open right now.
+- The apps are in the order they were opened. An app keeps its place while it stays open, and a newly opened app goes to the end.
+- The key shows that app's own icon and name. Press it and the app comes forward. With fewer apps open it says "No app".
+- Under the page's buttons there is a new button "Add an “Open apps” folder". It puts a folder key on the first empty place of the page. Inside are Back and Open app 1 to 14, so the folder is always a live picture of what is open.
+- When the page is full, it says so and changes nothing.
+
+#### Microphone light
+
+- New in 0.10. In Set up keys, under "What it does", choose "Microphone light".
+- It shows whether any app is listening to the Mac's microphone right now. Red with a microphone and "Mic in use", or grey-blue with a crossed-out microphone and "Mic free".
+- It changes within about two seconds. A press does nothing. It only looks and never changes the microphone.
+
+#### Several things in a row and Wait
+
+- The key "Several things in a row" was already there. New in 0.10 is the step "Wait": half a second, 1, 2, 3, 5 or 10 seconds between two steps. It is for an app that needs a moment to open.
+- Without a Wait, steps still run a third of a second apart.
+- A Timer, a Switch and "Run an Apple Shortcut" can also be steps.
+
+#### Find a key
+
+- New in 0.10. On the keys on screen, click the magnifier in the top line, or press Space or / while the keys have the keyboard (right after Control-Option-D).
+- Type a few letters. Up to six keys from all page groups and pages are listed under the keys, when their title, page or page group holds every word you typed. Titles that start with the word come first. Each shows its place, "Page group · Page".
+- Up and down arrows choose. Return, or a click, runs the key and shows its page. Delete takes a letter away. Escape leaves the search, and Escape again hides the keys.
+- Keys that only move around (Back, next page, previous page) are not listed.
+- While you search, letters go to the search and not to the keys.
+
+#### Key use
+
+- New in 0.10. Settings has a new part, "Key use", in the list on the left.
+- Deck Mate counts each press of a key that does something on the Mac: from the box, the keys on screen, the keyboard, the iPhone and the iPad.
+- It shows since which day it has counted, "Pressed most" (the five most pressed keys, with their numbers) and "Not pressed in the last 30 days". In the first 30 days that list says "Not pressed since <day>". It is a list for tidying up, each key as "Page group · Page · “Title”".
+- Keys that only move around (folders, Back, pages, page group) and the microphone light are not counted.
+- Only the number and the time of the last press are kept, in a small file "use.json" beside your keys file on this Mac. It is not part of the iCloud copy.
+
+#### Ready-made page groups
+
+- New in 0.10. In Set up keys, the + beside "Page groups" opens a small list: "Empty page group" and four ready-made ones: Finder, Safari, Notion and Fusion. Each has one page of keyboard-shortcut keys for that app.
+- The new page group shows by itself when that app is in front. If another page group already belongs to that app (yours for Notion does), the new one belongs to no app and shows only when you pick it.
+- If a page group of that name exists, the new one is named for example "Notion (ready-made)".
+- Nothing you have is changed. Undo takes it back.
+
+#### Keys that show something at a glance
+
+- New in 0.11. Five new kinds of key show a value: Next event, Weather, Due today, Album cover and Body Battery. You find them in Set up keys, under "What it does".
+- New in 0.12. Eleven more things to show at a glance, as five new kinds of key: Garmin number (five numbers to pick from; seven since 0.15), Mac at a glance (three numbers to pick from), World clock, Sunrise and sunset, and Free until. They are in Set up keys, under "What it does", and they look and work like the five above: the value in large white words where the drawing is, small words under it (your own title replaces the small words), and the drawing until a value is there.
+- New in 0.12: a glance key can change its colour with its value, for example green when all is well and red when something needs you. Each part below says when.
+- The value stands on the key in large white words, where the drawing normally is, with small words under it. If you gave the key a title, your title replaces the small words.
+- Until a value is there, the key shows its drawing.
+- They show on the box, on the keys on screen and on the iPhone and iPad (the Mac draws them), so the iPhone and iPad app needs no update.
+- Deck Mate only looks things up while at least one key of that kind exists in your setup.
+
+#### Next event key
+
+- New in 0.11. In Set up keys, under "What it does", choose "Next event". The key is blue with a calendar drawing.
+- It shows the next event in your calendars that has a time. All-day events are left out. It looks 7 days ahead.
+- The large words: "Now" while the event goes on; for example "12 min" in the last hour before it starts; its time, for example "14:30", later today; the weekday, for example "Wed", on another day. On another day the time stands before the title in the small words, for example "09:00 Dentist".
+- The small words are the event's title. With no event in the next 7 days the key shows a dash and "No events".
+- A press opens the Calendar app. Under "Choose app…" you can pick another app instead, for example Fantastical.
+- The first time, the Mac asks once whether AMS Deck Mate may see your calendar. Until then the key says "Press to allow". Choose "Allow Full Access".
+- Deck Mate only reads. It never changes an event.
+- If you said no, the key says "Calendar not allowed". Change it in System Settings › Privacy & Security › Calendars.
+- The key follows changes in your calendar at once, and looks again every minute.
+- New in 0.15: events that were cancelled, and events you declined, are left out. Before: a meeting you had declined could show as the next one.
+
+#### Weather key
+
+- New in 0.11. In Set up keys, under "What it does", choose "Weather" and type a town. The key is blue, the colour of the Weather app's icon, with a sun drawing (before 0.28: teal).
+- The large words are the temperature in whole degrees Celsius, for example "3°". The small words are the sky in a word or two: Clear, Mostly clear, Partly cloudy, Cloudy, Fog, Drizzle, Rain, Snow, Showers, Snow showers or Thunder.
+- Without a town the key says "Set a town".
+- You can have several Weather keys with different towns. Give each key the town as its title to tell them apart. The title then shows instead of the sky.
+- The weather is asked for again every 20 minutes. A press opens the Mac's Weather app.
+- New in 0.11.1. Hold a Weather key down (a long press, half a second) to give it another town. A small window "Weather key" opens on the Mac with a field for the town. Type one, or pick one of up to six towns you used before from the list in the same field. Save (Return) or Cancel (Escape). The key shows the new town's weather within a few seconds. Undo in Set up keys takes it back.
+- New in 0.12: the same long press now works for World clock and Sunrise and sunset keys too. The small window is now called "Town for this key" instead of "Weather key", and its list offers the towns you used on any of these three kinds of key.
+- It works from the box, from the keys on screen (hold the mouse button) and from the iPhone and iPad (a long press there). The window always opens on the Mac; the iPhone and iPad say "Type the town on the Mac".
+- If the Weather key has a long press of its own (set in Set up keys), that long press is kept instead. A Weather key does not show the small white dot for this; the dot still means a long press of your own. Like every key with a long press, a Weather key acts when you let go, so a short press opens Weather on release.
+- Privacy: the free weather service Open-Meteo gets the town's name once, to find its place. After that it gets only that place (its position on the map). Nothing else about you goes out. There is no account and no key, and the Mac asks nothing.
+- New in 0.16: a temperature that is more than 2 hours old turns the key grey-blue and the small words say for example "As of 14:20". Before: an old temperature stayed on the key for ever with no sign. A town you type in Set up keys is checked at once (see "Set up keys").
+
+#### Due today key
+
+- New in 0.11, changed in 0.14. In Set up keys, under "What it does", choose "Due today (PARAGON)". The key is purple with a tick drawing.
+- Before (0.11 to 0.13): the key counted OmniFocus tasks, only while OmniFocus was open. Now: it counts the tasks in PARAGON that are due today. Your tasks are in PARAGON.
+- The large words are the number of PARAGON tasks due today. When some are overdue, the small words say how many, for example "2 overdue", and the key turns red. Otherwise the small words say "Due today".
+- A press opens Today in PARAGON.
+- The numbers come from the small file PARAGON writes for its own widget, read every 60 seconds. They are as fresh as PARAGON's last reload on this Mac. See "PARAGON keys".
+- A "Due today" key you already have changes by itself. There is nothing to set up. The question the Mac asked about controlling OmniFocus is not needed any more.
+- Deck Mate only counts. It never changes a task.
+
+#### Album cover key
+
+- New in 0.11. In Set up keys, under "What it does", choose "Album cover". The key is green.
+- It shows the cover of the song Spotify plays, filling the whole key, with the song's name on a dark band at the bottom. Until a cover is there it shows a music note.
+- A press plays or pauses, like the other music keys. It needs the Mac's Accessibility yes, the same one as the shortcut, text and music keys.
+- The cover appears with the next song change after Deck Mate starts, because Spotify only says what plays when something changes. Before that the key says "Nothing playing".
+- The picture comes from Spotify's own open look-up, by the song's name only. Nothing about you is sent, and the Mac asks nothing.
+- A podcast, an advert or a local file shows the song's name with the music note.
+- Covers are kept in memory only.
+- New in 0.16: when a cover could not be found, the key looks again at the next change of song. Before: it never looked again.
+
+#### Body Battery key
+
+- New in 0.11. In Set up keys, under "What it does", choose "Body Battery". The key has a battery drawing.
+- The large words are your latest Body Battery, from your AMS Garmin Bridge Board, which runs on this Mac from login. The small words say "Body Battery".
+- Changed in 0.15: the key is green from 50, teal from 25 to 49 (before: amber) and amber below 25 (before: red). Since 0.28 the 25 to 49 colour is the blue of the AMS Garmin board app's icon, no longer teal. It is grey-blue while there is no number.
+- It asks again every 10 minutes. A press opens the board in the browser.
+- Nothing leaves the Mac, and the Mac asks nothing.
+- New in 0.15: when the board does not answer twice in a row, the key shows "–" and "Board off". Before: it fell back to its plain drawing, and a press opened a browser error. Now a press starts the AMS Garmin Bridge Board app, and the key asks again 8 seconds later. One missed answer keeps the numbers and asks again after a minute.
+- New in 0.15: a number the watch has not renewed for more than 3 hours turns grey-blue, and its small words say "As of 06:29" (the time of the watch's last sync).
+
+#### Garmin number key
+
+- New in 0.12. In Set up keys, under "What it does", choose "Garmin number" and pick one of seven numbers from the list (five before 0.15). The key wears the blue of the AMS Garmin board app's icon (before 0.28: teal) unless it says otherwise below.
+- All seven come from your AMS Garmin Bridge Board, which runs on this Mac from login, the same place the Body Battery key gets its number. One look at the board feeds all the keys and Body Battery. It asks again every 10 minutes. Nothing leaves the Mac, and the Mac asks nothing.
+- New in 0.15: when the board does not answer twice in a row, these keys show "–" and "Board off" (before: they fell back to their plain look, and a press opened a browser error). A press then starts the AMS Garmin Bridge Board app, and the keys ask again 8 seconds later. One missed answer keeps the numbers and asks again after a minute.
+- New in 0.15: steps, stress, resting pulse and Body Battery that the watch has not renewed for more than 3 hours turn grey-blue, and their small words say "As of 06:29" (the time of the watch's last sync).
+- "Steps today": your steps so far, for example "8 412", with "Steps today" under it. The key turns green once you have reached your step goal for the day.
+- "Sleep last night": the hours and minutes, for example "7:24", with Garmin's own word for the night under it, for example "Good". If the watch was not worn, the key shows a dash and "No sleep recorded".
+- "Resting pulse": today's resting pulse, with "Resting pulse" under it. It is compared with the average of your last 7 days. From 5 beats over it, the small words say for example "+6 over usual", with no colour (before: amber). From 8 over it, the key turns amber (before: red).
+- "Stress today": today's average stress number, with Garmin's own steps in words under it: up to 25 "Resting" (green), up to 50 "Low stress" (the board app's blue; before 0.28: teal), up to 75 "Medium stress" (the board app's blue; before: amber), above that "High stress" (amber; before: red).
+- "Workouts, 7 days": how many workouts you did in the last seven days, with the hours under it, for example "7 days · 15 h".
+- New in 0.15, "Days since the gym": "today" on a gym day, otherwise the number of days, with "Days since the gym" under it.
+- New in 0.15, "Gym, 7 days": how many gym sessions in the last seven days, with the minutes. The key is green when there was at least one. Both gym numbers come from the sessions of the gym app that the Garmin board reads. Until the gym app has shared them, the keys show "–" and "No gym data yet".
+- A press opens the board in the browser.
+
+#### Mac at a glance key
+
+- New in 0.12. In Set up keys, under "What it does", choose "Mac at a glance" and pick one of three numbers from the list. The key is grey-blue unless it says otherwise below.
+- The Mac looks every 5 seconds, and only while such a key exists in your setup. The Mac asks nothing and nothing leaves the Mac.
+- "Mac battery": the charge, for example "73%", with "Mac battery" under it, or "Charging" while the cable is in. Green from 40 %, amber from 20 %, red below. A Mac without a battery says "No battery". A press opens Battery in System Settings.
+- "Free space": the room left on the Mac's disk, for example "212 GB" ("8.4 GB" under ten, "1.2 TB" from a thousand), with "Free space" under it. The key turns amber under 25 GB or when a tenth is free, and red under 10 GB or when a twentieth is free. A press opens Storage in System Settings.
+- "Mac busy light": how hard the Mac's processors work, in steps of 5 %, for example "35%", so the key does not flicker. Under it: "Mac calm"; from 60 % "Mac busy" (amber); from 85 % "Mac very busy" (red). A press opens Activity Monitor.
+
+#### World clock key
+
+- New in 0.12. In Set up keys, under "What it does", choose "World clock" and type a town. The key is grey-blue with a globe drawing.
+- The large words are the time there, for example "14:05". The town stands under it. When it is another day there than here, the small words say "tomorrow" or "yesterday" instead. The key follows the time every minute.
+- You can have several World clock keys with different towns. Without a town the key says "Set a town".
+- Privacy: the free service Open-Meteo gets the town's name once, to find its time zone. After that nothing goes out. The Mac asks nothing.
+- New in 0.16: if the town search gives no time zone for a town, none is stored. Before: the Mac's own zone was kept for that town for ever, so the clock could be wrong.
+- A press opens the Mac's Clock. Hold the key down to give it another town (see "Weather key").
+
+#### Sunrise and sunset key
+
+- New in 0.12. In Set up keys, under "What it does", choose "Sunrise and sunset" and type a town. The key is amber with a sunrise drawing.
+- It shows whichever comes next, on the town's own clock: the large words are the time, for example "16:42", and under it "Sunset" (or "Sunrise").
+- The times are asked for again every 6 hours. Privacy: Open-Meteo gets the town's name once, to find its place. After that it gets only that place, on the map. The Mac asks nothing.
+- A press opens the Mac's Weather. Hold the key down to give it another town (see "Weather key").
+
+#### Free until key
+
+- New in 0.12. In Set up keys, under "What it does", choose "Free until". It uses your calendars, like "Next event".
+- While an event goes on, the key is red: "Busy" with "until 15:00" under it.
+- Before the next event of today that has a time, the key is green: how long you are free, for example "1 h 20" or "45 min", with "Free until 14:30" under it.
+- With nothing more today, the key is green and says "Free" with "Rest of the day" under it. All-day events are left out.
+- It needs the same yes as "Next event" to see your calendar. The Mac asks once, at the first press of either key, and until then the key says "Press to allow". Deck Mate only reads and never changes an event.
+- The key follows changes in your calendar at once and looks again every minute. A press opens Calendar, or the app you chose with "Choose app…".
+- New in 0.15: cancelled events and events you declined are left out. Before: a declined meeting could make you look busy.
+
+#### Desk key
+
+- New in 0.11. In Set up keys, under "What it does", choose "Desk". The key is blue with a window drawing. Without a title it says "Desk".
+- The button "Take the desk as it is now" remembers the apps that have a window on screen right now: up to 8 apps, the front window of each, with its place and size. Small panels (under 200 × 150) are left out, and so are Deck Mate's own windows.
+- The list shows each app with its window size, for example "Safari · 1200 × 800", and a button to take one out.
+- A press opens every app of the desk and puts each one's front window back in its place and size. It waits up to about 8 seconds for an app that is still opening.
+- It needs the Mac's Accessibility yes, the same one the shortcut, text and music keys use. The Mac asks at the first press if it was never given.
+- A Desk key also works as a long press and as a step of "Several things in a row".
+- A desk whose app is no longer on this Mac is marked as broken: "An app of the desk is not on this Mac". A desk with nothing in it says "No windows taken yet".
+
+#### On the Mac keys
+
+- New in 0.13. In Set up keys, under "What it does", choose "On the Mac" and pick one of six things from the list. The key is purple, like a shortcut key.
+- "Lock the Mac" locks the screen. Since 0.27 it asks first with "press again"; before: it locked at once. You need your password or Touch ID to get back in.
+- "Show the desktop" moves all windows aside so the desktop shows. A second press brings them back.
+- "Quit all apps" quits every open app except the Finder, AMS Deck Mate itself and the apps you list under "Stays open". Use the button "Add app…" to add one; each has a remove button. New in 0.14: the list starts filled with the apps open at that moment (without the Finder and Deck Mate, which always stay), and the button "Take the apps open now" fills it again; remove what should quit. A key you already have is not changed by itself. Before 0.27 it asked first in a window on the Mac that named the apps, for example "Quit 6 apps?" with Quit and Cancel. Since 0.27 it asks with "press again" (see "Keys that ask first: press again") and the window is gone. An app with unsaved work still asks you itself.
+- "Empty the bin" asks first. Before 0.27 it asked in a window that said how many things are in the bin, for example "12 things will be gone for good. This cannot be undone." with Empty and Cancel. Since 0.27 it asks with "press again" and the window is gone. If your Finder is set to warn before emptying, the Finder still asks once more after that. Turn off "Ask first — press again to do it" to see only the Finder's question. With an empty bin the key says so and does nothing. The first press makes the Mac ask once whether AMS Deck Mate may control the Finder. Choose Allow.
+- "Eject all disks" asks first. Before 0.27 it asked in a window that named the disks, for example "Eject 2 disks?" with Eject and Cancel. Since 0.27 it asks with "press again" and the window is gone. It ejects every plugged-in disk, card, stick and disk picture. It never ejects the Mac's own disk and never a share on another computer. A disk that is still in use stays, and the key tells you which one. With no disk plugged in, it says so.
+- Before 0.27, for "Quit all apps", "Empty the bin" and "Eject all disks" there was a tick "Ask first" (on at first). Since 0.27 it is the checkbox "Ask first — press again to do it", on by itself for these three and also for "Lock the Mac". You can turn it off, and the key then acts at once.
+- Until 0.26, when one of these three was pressed from the iPhone or iPad, the question opened on the Mac; since 0.27 the key on the iPhone or iPad shows "Sure?" and "Press again" itself. Changed in 0.16 (the window of 0.16 to 0.26): in the questions of "Quit all apps", "Empty the bin" and "Eject all disks", Return and Escape both cancel. Before: Return did it. The action itself needs a click on its button.
+- "Paste as plain text" pastes the text you copied without its font, size and colour. It needs the Mac's Accessibility yes, like shortcut keys. It still pastes a copy that a password manager marked as secret, because a paste stays on the Mac.
+
+#### Join the meeting key
+
+- New in 0.13. In Set up keys, under "What it does", choose "Join the meeting". The key is blue.
+- A press opens the video link of your meeting. It takes the meeting that starts within ten minutes. If there is none, the one going on now. If there is none, the next one within a day.
+- It finds links of Zoom, Microsoft Teams, Google Meet, Webex, FaceTime, Whereby, Jitsi and GoTo, in the event's link, its place or its notes. If no link is found, the key says so.
+- It uses the same calendar yes as "Next event". It only reads and never changes an event.
+- New in 0.15: cancelled events and events you declined are left out. Before: a declined meeting could be the one it joined.
+
+#### Spotify playlist key
+
+- New in 0.13. In Set up keys, under "What it does", choose "Spotify playlist" and paste a Spotify link. The key is green.
+- The link can be a playlist, an album, an artist, a song or a podcast. In Spotify, use Share, then Copy link.
+- A press starts it playing in Spotify. The first press makes the Mac ask once whether AMS Deck Mate may control Spotify. Choose Allow.
+- A key without a proper Spotify link shows the red corner of a broken key.
+- New in 0.14: the key shows the cover. Before: a green key with headphones. Now: once a link is pasted, the key shows the playlist's (or album's, artist's, song's or podcast's) own cover across the whole key. It is fetched once from Spotify's public look-up, the same one the Album cover key uses. Only the link is sent. The cover is kept.
+- A key with a picture or a drawing you chose yourself keeps yours. With no internet, the headphones stay until it works.
+
+#### Search for the copied text key
+
+- New in 0.13. In Set up keys, under "What it does", choose "Search for the copied text". The key is raspberry, the colour for links (before 0.28: teal).
+- A press opens your browser with a search for the text you copied last. Choose the search site: Google (at first), DuckDuckGo, Bing, Wikipedia or YouTube.
+- A copied web address opens as it is. Of a long text only the first 300 letters are searched. If nothing is copied, nothing happens. New in 0.15: a copy that a password manager marked as secret counts as nothing copied: the Mac beeps and nothing is searched.
+- The text goes only to the search site you picked.
+
+#### Counter key
+
+- New in 0.13. In Set up keys, under "What it does", choose "Counter". The key is amber.
+- Every press counts one more, shown as a large number on the key. It stops at 99,999.
+- Hold the key down (a long press) to set it back to 0.
+- The number is kept when the Mac restarts. Each counter key has its own number.
+
+#### Stopwatch key
+
+- New in 0.13. In Set up keys, under "What it does", choose "Stopwatch". The key is amber.
+- A press starts it and the key shows the time running. Another press pauses it. The next press goes on.
+- Hold the key down (a long press) to set it back to 0.
+- It keeps running when AMS Deck Mate restarts. Each stopwatch key has its own time.
+
+#### PARAGON keys
+
+- New in 0.14. In Set up keys, under "What it does", choose "PARAGON" and pick one of four things from the menu (five since 0.16: see "Now on my plan"). The key is purple, like a shortcut key.
+- "Inbox": the large words are the number of lines waiting in PARAGON's Inbox, with "Inbox" under it. A press opens PARAGON's Inbox.
+- "Next task": the key shows the first task on PARAGON's list, the same one PARAGON's widget shows first. The large words say when it is due, for example "today" or "2 days over"; the task's own words stand small underneath. An overdue task turns the key red. A press opens that task's note in PARAGON. With nothing on the list the key says "Nothing next".
+- "Task from the copied text": a press puts the text you copied last into PARAGON's Inbox as a task. PARAGON does not come to the front. If nothing is copied, or what you copied is not text, the Mac beeps and nothing is saved. New in 0.15: a copy that a password manager marked as secret counts as nothing copied: the Mac beeps and nothing is saved.
+- "Quick note": a press opens a small window on the Mac, "Note for PARAGON", with one text field and Cancel and Save. Return saves and Escape cancels. Save puts the words into PARAGON's Inbox as a note line. PARAGON does not come to the front. Pressed from the iPhone or iPad, the window opens on the Mac.
+- Where the numbers come from: each time PARAGON on the Mac reloads its notes, it writes a small file for its own widget. Deck Mate only reads that file, every 60 seconds. It never opens your notes folder and writes nothing there.
+- So the numbers are as fresh as PARAGON's last reload on this Mac. If the file is from an earlier day, the key shows "–" and "Open PARAGON"; a press opens PARAGON, which writes the file anew. If PARAGON is not on this Mac, the key says "No PARAGON".
+- Adding a task or a note uses PARAGON's own capture link, so nothing had to change in PARAGON. The Mac asks nothing new for these keys.
+- Not changed: Deck Mate never reads or changes a task by itself. It only counts, shows and adds.
+- New in 0.16: if PARAGON's little file carries a format number that is higher than Deck Mate knows (it knows 1; a missing number counts as 1), every PARAGON key and "Due today" show "–" and "Update Deck Mate" instead of wrong numbers. PARAGON itself has not been changed yet: it needs one small line for this in its next build, and until then the check never fires.
+
+#### Training today key
+
+- New in 0.23. In Set up keys, under "What it does", choose "Training today" (it stands in the same group as the PARAGON kinds). The key shows today's training session from AMS Triathlon Training. It needs AMS Triathlon Training 2.8 or later, opened at least once that day. A press opens the session in AMS Triathlon Training. On an iPhone it can also log the session as done (see below).
+- What the key says. A session to do: the planned length in large words, for example "45 min", and under it the sport and "to do", for example "Run · to do". With more than one session to do: "Run · to do +1" (one more waits). A session with no planned length: the sport in large words, for example "Run", and "to do" under it. The key wears the green of AMS Triathlon Training's icon (before 0.28: teal).
+- All of today's sessions are done: "Done" in large words, the sport under it (or "2 sessions"), and the key turns green. Missed (nothing left to do, at least one missed): "Missed" in large words, the sport under it, and the key is grey-blue. A rest day: "Rest" in large words and "Rest day" under it, in the colour of AMS Triathlon Training (before 0.28: teal).
+- No fresh facts: "–" in large words and "Open Triathlon" under it, grey-blue. This is so when AMS Triathlon Training was not opened today on any device Deck Mate can see, when its note is more than 36 hours old, or when the note is from another day. The key never shows yesterday's session, and it is never red.
+- Two more cases. "No Triathlon": AMS Triathlon Training is not on this Mac and no iPhone has told Deck Mate anything. "Update Deck Mate": the note is in a newer format than this Deck Mate knows.
+- What a press does. On the iPhone, in Deck Mate, when AMS Triathlon Training is on that iPhone and the session is today's, still to do and has a planned length: the press logs it as done, exactly as planned, the same as the button "Done as planned" in AMS Triathlon Training. AMS Triathlon Training comes to the front on the session's page, and that is your confirmation. On an iPhone the key then says "Run · press for done" under the length instead of "Run · to do". A second press is harmless.
+- On the Mac, on the Stream Deck, on the iPad, and whenever logging is not possible, a press only opens the session in AMS Triathlon Training: on the device where you pressed, if AMS Triathlon Training is there, else on the Mac. Nothing is changed. The reason: only the iPhone can log sessions in AMS Triathlon Training. The Mac and iPad versions cannot.
+- On the key "–" with "Open Triathlon", a press opens the Today page of AMS Triathlon Training. Once it has been opened, the key shows the session: within a minute on the Mac, and on the phone when Deck Mate comes to the front again.
+- The pointer note on the keys on screen, and "Explain" on the iPhone and iPad, say the session's full name, for example "Easy run, 45 min, to do. A press opens it in Triathlon Training." (on an iPhone that can log it: "… A press logs it as done in Triathlon Training.").
+- Where the key gets its facts. AMS Triathlon Training writes a small "today" note with only: the sport, the session's name, the planned length, whether it is done, and this week's hours. Deck Mate only reads it. On the Mac it reads the file "today-note.json" in AMS Triathlon Training's own folder, once a minute, and only while such a key is on a page. The first time, the Mac asks whether AMS Deck Mate may access data from other apps. Click Allow (it is the same question as for PARAGON's file).
+- On an iPhone or iPad, AMS Triathlon Training keeps the same note in the device's Keychain, in a group that both apps share, for this device only and never in iCloud. Deck Mate on the phone reads it when it connects to the Mac, when it comes to the front and once a minute, and tells the Mac over the private line. The Mac draws the key from the newest note it has, its own file or a phone's. So the Stream Deck also shows "Done" after you logged on the iPhone, as long as Deck Mate on the phone was open after it.
+- For a press on the phone, the Mac answers with the link to open. The phone opens a link only if it starts with "amsworkoutsync://", only within 3 seconds of a press on that phone, and only if the link is in the phone's own note (or is the Today page).
+- Older apps: a Deck Mate on the phone before 0.33 still shows the key (the Mac draws it), but a press there always opens the session on the Mac. A Mac before 0.23 does not know this kind of key.
+- Your keys file keeps its format (3). The key is saved as the kind "training" with the target "today". An older Deck Mate keeps a key it does not know as it is. No key was added to your pages: place it yourself in Set up keys. (The built-in sample deck, shown on a Mac without keys of its own, has one.)
+- Not changed: Deck Mate never changes anything in AMS Triathlon Training by itself. It reads the note, and it logs a session only when you press the key on the iPhone.
+
+#### Steward: to decide key
+
+- New in 0.25. In Set up keys, under "What it does", choose "Steward: to decide" (it stands in the group "At a glance", beside "Training today"). The key shows how many bank rows wait in AMS Financial Steward's To decide. It needs AMS Financial Steward 0.21 or later, opened at least once in the last 36 hours. A press opens AMS Financial Steward at To decide.
+- What the key says. Rows wait: the number in large figures, for example "12", and "to decide" under it. The key is amber. Nothing waits: "0" in large figures and "all decided" under it, and the key turns green.
+- No fresh count: "–" in large words and "Open Steward" under it, grey-blue. This is so when Steward has not counted for 36 hours, or never. The key never shows an old number as if it were fresh, and it is never red.
+- Two more cases. "No Steward": AMS Financial Steward is not on this Mac. "–" with "Update Deck Mate": the note is in a newer format than this Deck Mate knows.
+- On the key "–" with "Open Steward", a press opens AMS Financial Steward at To decide as well. Once Steward has counted, the key shows the number: within a minute.
+- The pointer note on the keys on screen, and "Explain" on the iPhone and iPad, say it in words, for example "12 bank rows wait in Steward’s To decide. A press opens Steward’s To decide." On "No Steward" a press only beeps.
+- Where the key gets its facts. AMS Financial Steward 0.21 leaves a tiny note with ONLY the count and the time: no amounts, no names. Deck Mate only reads it. On the Mac it reads the file "deck-note.json" in AMS Financial Steward's own folder, once a minute, and only while such a key is on a page. The first time, the Mac may ask whether AMS Deck Mate may access data from other apps. Click Allow (it is the same question as for the files of PARAGON and AMS Triathlon Training). The key never writes there.
+- The colour says something (amber, green, grey-blue), so this key shows no colour well in Set up keys, like the other glance keys (see "Set up keys").
+- The iPhone and iPad show the key as a picture drawn by the Mac, so they need no update. A press there is carried out by the Mac.
+- Your keys file keeps its format (3). The key is saved as the kind "steward" with the target "waiting". An older Deck Mate keeps a key it does not know as it is. No key was added to your pages by the app: place it yourself in Set up keys. (In the owner's own keys, the key "To decide" on the page group "Steward" is this key.)
+- Not changed: Deck Mate never changes anything in AMS Financial Steward. It reads the count and opens the app.
+
+#### Focus rounds key
+
+- New in 0.14. In Set up keys, under "What it does", choose "Focus rounds (PomoTimer)". The key is amber while nothing runs.
+- The menu offers PomoTimer's five ready-made plans: Classic Pomodoro (2 + 3 + 25 + 5 + 25 + 5 minutes), Four Pomodoros, Deep Work 50/10, Short Burst and Single Pomodoro. Your own templates come after the button "Read my templates from a PomoTimer backup file…". Choose the backup file PomoTimer saves. It is read once and kept in Deck Mate. Press the button again after you change templates in PomoTimer.
+- A press opens AMS PomoTimer in the browser and starts that template there. The key counts along: the step's name ("Pomodoro", "Pause") and the minutes and seconds left. Changed in 0.15: it is purple during focus steps (before: red), green during pauses and long breaks, and amber during start-up, preparation and cool-down. At the end it shows "Done" for 60 seconds.
+- While it runs, a press brings PomoTimer back to the front. A long press stops the count on the key. It does not stop PomoTimer.
+- Only one focus run at a time. It goes on after Deck Mate restarts.
+- Good to know: the key counts by itself from the moment of the press. If you pause or skip a step in PomoTimer, the key does not know. A template set to wait between steps in PomoTimer runs ahead on the key.
+- The session lands in PomoTimer's history as always. Nothing had to change in PomoTimer.
+
+#### Drop it on a key
+
+- New in 0.15. In Set up keys, drag an app, a file or a folder from the Finder, or a web address from the browser, onto an EMPTY key. The key is made for you and opens for editing.
+- An app gives an app key with the app's icon and name. A file or a folder gives a key named after it. A web address gives a link key named after the website.
+- A key that already does something is never replaced by a drop. Only empty keys take one.
+- Command-Z takes a drop back. Before 0.15 a key had to be filled in by hand: pick "What it does", then find the app or file.
+
+#### Press keys from Raycast and by link
+
+- New in 0.15. In Settings there is a new part, "Raycast and links". Before: a key could only be pressed from the box, the keys on screen, the iPhone, the iPad and the keyboard. Now it can also be pressed from Raycast, and by a link.
+- Deck Mate keeps a folder of small commands: one for every key that has words and does something. Keys that only move around (Back, folders, page keys) get none. The folder is written again whenever your keys change.
+- Once Raycast knows the folder, every key can be found and pressed by its name in Raycast. It is listed under "Deck Mate · <page group> › <page>". Raycast learns the folder once: in Raycast, open Settings › Extensions › Script Commands › Add Directories and choose it. Settings has the button "Show the folder".
+- A key pressed this way does its job wherever it sits. The keys on screen and the box do not move, except for a "Switch page group" key, which does switch.
+- Links also exist, for your own use: press a key, show a page group, and show or hide the keys on screen.
+- New in 0.20: a key that has a double press can be pressed twice from outside too. In a link, add "&twice=1" to the press link: it runs the double-press action at once, with no waiting. Before: only the usual action and, with "&hold=1", the long press could be pressed this way.
+- Every link carries this Mac's own pass: a random word made on this Mac. So a web page or another program cannot press your keys.
+- Pressed this way, "Quit all apps", "Empty the bin" and "Eject all disks" still always ask first in a window on the Mac, as before, also when the key says "without asking".
+- A switch in the same part of Settings turns the whole thing off. The folder of commands then goes away.
+- New in 0.16: Apple's Shortcuts app can press keys too. See "Actions for Apple's Shortcuts app".
+
+#### Breathing pacer key
+
+- New in 0.16. In Set up keys, under "What it does" and the heading Time, choose "Breathing pacer". The key is green, like the music keys.
+- Before the first press it shows its drawing and the word "Breathe". A press starts a round. A second press stops it.
+- While it runs, a white rounded column fills from the bottom while you breathe in and empties while you breathe out. The small words say "Breathe in" or "Breathe out". The key changes once a second.
+- After the last breath the key goes back quietly. There is no sound, no "Done" and no numbers.
+- In Set up keys you choose the rhythm: 4 in · 6 out (at first), 4 · 4, 5 · 5 or 4 in · 8 out. And the number of breaths: 6 (at first), 10 or 20.
+- It shows on the box, on the keys on screen and on the iPhone and iPad (the Mac draws it). The round is kept in memory only, so it is gone when the app quits.
+
+#### Progress bar across keys
+
+- New in 0.16. In Set up keys, under "What it does" and the heading Time, choose "Progress bar (part of a row)". Put several of them side by side and they make one bar.
+- The bar fills from left to right with the whole focus round that runs (purple). With no focus round it fills with the timer that ends last (amber). With nothing running the parts are empty: dark, with a thin outline.
+- When a bar key is picked, Set up keys shows the button "Fill this row with the bar". It turns the EMPTY places of that row into bar parts and numbers them. A key that is there is never replaced.
+- A key is redrawn only when its whole percent changes, so the bar costs almost nothing.
+
+#### Often used keys
+
+- New in 0.16. In Set up keys, under "What it does" and the heading Open, choose "Often used key" and pick "1 (most)", 2, 3, 4 or 5.
+- The key shows the picture and words of the key you press most (1), second most (2), and so on, and a press presses that real key. The press is counted for the real key. Before it has one, it shows its drawing and the word "Not yet".
+- Only keys pressed in the last 30 days count, the one with the most presses first. Folders, Back, page keys, page group switches, other often used keys and keys that only show something are left out.
+- The button "Add an “Often used” folder" (under the "Add an “Open apps” folder" button) puts a folder key "Often used" on the first free place. Inside are Back and five often used keys. A full page says so and changes nothing.
+
+#### Now on my plan
+
+- New in 0.16. In Set up keys, under "What it does", choose "PARAGON" and then "Now on my plan". The key is purple, with the short title "My plan".
+- During a block of your plan the large words are the end time, for example "14:30", and the small words say "until <name>". Between blocks the large words are the next block's start and the small words its name.
+- With nothing more planned the key says "Free" and "Nothing more planned".
+- A press opens Today in PARAGON.
+- It reads the plan from PARAGON's own little file, like the other PARAGON keys, and shares their limits (see "PARAGON keys").
+
+#### New key from…
+
+- New in 0.16. In the menu bar menu, "New key from…" offers up to three choices with their names: "App: <name>" (the app in front), "Link: <web address>" (a web address you copied; a copy a password manager marked secret is never used) and "File: <name>" (the file you opened last; only offered while a "Recent file" key exists somewhere).
+- With nothing to offer the line is grey and says "Nothing to make a key from yet".
+- The key goes on the first empty place of the page showing now. Command-Z in Set up keys takes it back. A full page says "This page is full." and nothing is changed.
+
+#### The deck suggests a key
+
+- New in 0.16. In Settings › Key use, one calm card sits on top: "A key for <app>?" with "You used it on 9 of the last 14 days and it has no key." (the numbers are an example).
+- "Add a key" (full colour) makes the key and says where it went, for example "Added as key N on …". "Not this one" (quiet) is remembered for good.
+- The rule: the app you used on the most days, at least 5 of the last 14. Never an app that has a key, is a favourite or has its own page group, and never Deck Mate or the Finder.
+- Deck Mate counts only the days, in a small file "apps.json" beside the keys file. No badge and no notification appear anywhere.
+
+#### Save your keys as a PDF
+
+- New in 0.16. In Set up keys, "All pages" has the button "Save as PDF…".
+- The file shows every page group with its pages as small pictures and names, on A4 pages with page numbers. The suggested name is "Deck Mate keys.pdf". The file opens afterwards.
+
+#### Hours for a page group
+
+- New in 0.16. In Set up keys, in the column of page groups, under "Use with apps", tick "Show at these hours" and set from and to. At first it says 06:00 to 09:00. The time may pass midnight.
+- The grey words say: "In these hours it shows instead of the default page group, for apps that have no page group of their own. An app’s own page group, and one you picked by hand, always stay."
+- Deck Mate looks when the front app changes, once a minute, and at wake. "Duplicate page group" does not copy the hours.
+
+#### Dimming the box in the evening
+
+- New in 0.16. In Settings › The box, under Brightness, tick "Dim in the evening" (off at first).
+- Then it says "From 21:30 to 07:00" (you can change both; the time may pass midnight) and an "Evening brightness" slider from 5 to 100, at first 20 %. In those hours the box takes the evening brightness.
+- Deck Mate looks once a minute, at start, at wake and when a setting changes.
+- Not yet tried on the real box.
+
+#### Actions for Apple's Shortcuts app
+
+- New in 0.16. Apple's Shortcuts app now has three actions from Deck Mate: "Press a Deck Mate key", "Show a Deck Mate page group" and "Show or hide the Deck Mate keys on screen".
+- "Press a Deck Mate key" lets you pick the key from a list of the keys that have words and do something. Each is shown as "page group › page". "Show a Deck Mate page group" does not lock it.
+- "Quit all apps", "Empty the bin" and "Eject all disks" always ask first, in a window on the Mac.
+- When the switch in Settings › Raycast and links is off, the actions say: "Pressing keys from outside is switched off. Switch it on in AMS Deck Mate: Settings › Raycast and links › “Keys can be pressed from Raycast and by link”."
+- Not yet tried from the Shortcuts app itself.
+
+#### My AMS apps
+
+- New in 0.16. The + beside "Page groups" in Set up keys has a new ready-made page group, "My AMS apps – 12 link keys".
+- Its keys: AMS Tidy Bar (show or hide, show, hide, arrange), Shopping (scan, trip), PARAGON (Inbox, Today, Overdue, Review, Plan) and Seedboard (opens the app).
+- Left out because those apps have no such link: PARAGON's start and close the day, Shortcut Overview and Apps Overview.
+- It follows the same rules as the other ready-made page groups: nothing you have is changed, and Undo takes it back.
+
+#### Raycast keys
+
+- A folder of Raycast commands is a good start: one key "Raycast" that opens a page with Back and your favourite commands.
+- Pick a command from a list. It holds the commands of the Raycast extensions on this Mac, found by itself, and 16 of Raycast's own.
+- A command from an extension now shows that extension's own icon, taken from the extension installed on this Mac. Raycast's own commands keep the hand-drawn drawings.
+- Two of Raycast's own links were corrected: AI Chat and Search Quicklinks. The other built-in links could not be checked from this Mac. If one does not work, use "Copy Deeplink" in Raycast and paste it.
+- Or paste any Raycast link: in Raycast select a command, press Command-K and choose "Copy Deeplink".
+- A script command goes on a key by its name, and an AI command by its name.
+- "Run quietly" runs a command without bringing Raycast forward.
+- The first time a key runs a command, Raycast asks once. Choose "Always open command".
+- Raycast has no door for quicklinks and snippets from outside. Use "Open a link" for a quicklink and "Type text" for a snippet.
+- New in 0.16: a key whose Raycast command is no longer on this Mac shows a red corner and says "This Raycast command is not on this Mac". Before: nothing happened when you pressed it. Raycast's own commands, script commands and AI links are never marked this way.
+- New in 0.27: Raycast's "Hide all apps" asks first by itself (the first press shows "Sure?" and "Press again" for 3 seconds). Before: it acted at once. Turn the checkbox "Ask first — press again to do it" off in Set up keys to change that. A Raycast key that shows its extension's icon now takes the main colour of that icon (see "The look of a key").
+
+#### Hubs: start screens
+
+- New in 0.26. A Hub is a start screen. Any page group can be marked as a Hub: in Set up keys, in the page group's settings (left column), use the new switch "Hub — a start screen". Before: there was no such switch.
+- Your keys now have two Hubs. "Now" is where Deck Mate always starts: four pages, Live, My apps, Mac apps and Do. "Life" has four pages too: Training & health, Money & home, Work & focus and Mac, which holds every one of your apps.
+- On an iPad held on its side with "Several pages at once" on, a Hub shows all its pages at once (up to four). Any other page group, for example an app's page, shows ONE page with the biggest keys. The Favourites stay in their column on the right, with the Hub key under them. An app page with more pages: swipe sideways, or press its "More keys" key (it stands in the last place), to get to the next one.
+- The Hub key stands under the Favourites, where the "Pages" key was, and only when your keys have a Hub. Without Hubs the "Pages" key stays as before. On an app page it says "Hub" and goes to the first Hub (Now). On a Hub it says "→ Life" or "→ Now" and goes to the other Hub. Hold it for the list of all page groups, as you did with the "Pages" key. The navigation picture still comes in with a pull from the far left edge (the thin purple line).
+- Swipe sideways on a Hub and you are on the other Hub.
+- Following the Mac is unchanged. An app with its own page group comes to the front: its page shows. Another app comes to the front: the start Hub (Now) shows. A page you picked by hand stays while you move between apps that have no page group of their own.
+- Hold an app key on a Hub and you see that app's page, without bringing the app forward on the Mac. This is set for each key as its long-press action (see "Long press: a second action").
+- The iPhone, the Stream Deck box and the Mac's keys on screen are unchanged. A Hub shows there as a normal page group, one page at a time.
+- Your keys were rebuilt for this (an example, not a feature of the app; it lives in your keys file, and a copy of your old keys is in Backups). New: the Hubs Now and Life, and the app pages PARAGON, Seedboard, Raycast, Alfred and Notion (WET and Daily Tracking are now one page). The pages Steward, Triathlon and Claude follow the same places: Settings in the bottom row and "More keys" in the last place. The old "AMS Deck" home key is gone, because the Hub key does its work. Removed at your wish: the old AMS Deck group (Home and its folders), OmniFocus and the Elgato tutorial page.
+- The iPad parts are in the iPhone and iPad app 0.35 (build 41).
+
+#### Page groups change by themselves
+
+- New in 0.26: Hubs are start screens (see "Hubs: start screens"). Another app than one with its own page group shows the start Hub (Now). Following the Mac is otherwise unchanged.
+- When an app that belongs to a page group comes to the front, the keys change to that page group. Any other app shows the default page group.
+- A page group you pick by hand stays while you move between apps that share a group. It changes when you go to an app with another group.
+- New in 0.24: a page group made for one app can wear that app's own colours, by giving its keys colours of their own (see "Set up keys"). Example: a page group "Steward" for AMS Financial Steward, with one key for each part of Steward in that part's colour, and a page group "Triathlon" for AMS Triathlon Training. They show by themselves when that app is in front, like any page group that belongs to an app.
+- Picking a page group in the menu locks it: a small lock shows beside its name on the keys on screen (since 0.4.2), and it stays until you choose "Automatic". You can switch the automatic change off in Settings.
+- Since 0.7.1: when you swipe up or down on the keys of the iPhone or iPad, that device shows the next or previous page group, but it does not lock it. The Mac goes back to following the app in front, and if a group was locked, the swipe unlocks it. Picking a group in the iPhone's or iPad's Settings, or tapping a page in the navigation picture, still locks. This needs the iPhone or iPad app at 0.10.1; with an older app a swipe still locks.
+
+#### Bringing over your Elgato keys
+
+- At first start the app reads the keys from Elgato's app for the 15-key box: apps, links, shortcuts, typed text, music keys, folders, pages, several-things keys and which app a page group belongs to.
+- Left out are the Zoom profile, the two Final Cut profiles, and keys of kinds Deck Mate does not have. A folder that would be left empty is left out too.
+- Elgato's files are only read, never changed. Elgato's pictures are not taken over: every key is redrawn in the new look.
+- "Bring over again" in Settings repeats it. It asks first, and your current setup is kept as a safety copy.
+
+#### The box
+
+- Plug it in and the keys light up. Settings shows "Connected" with the box's name and serial number, and a brightness slider.
+- Elgato's own app should be quit while Deck Mate drives the box, because both apps would otherwise draw on the keys. (Before 0.15 this said it must be quit, because only one can hold it. That is not proven.)
+- Settings warns you when Elgato's app is running and has a "Quit Elgato's app" button.
+- When Deck Mate quits, the box goes back to the Elgato logo.
+- New in 0.15, not yet tried on the real box: after the Mac or its screen wakes, the brightness and all 15 pictures are sent again. Before: nothing was sent again, so a box that went dark could stay dark.
+- New in 0.16, saving power: keys that nobody sees rest. One clock wakes only when a key needs a new picture. Seconds tick only while the page showing now has a timer, focus, stopwatch, breathing or bar key, or an iPhone or iPad is connected. Otherwise it looks once a minute and at the end of a timer. App names are remembered, not looked up for every picture. A 25-minute timer changes its picture 84 times, instead of 1,500.
+- New in 0.16: the check every 4 seconds (may it press keys, does Elgato's app run) and the look every 5 seconds for the iPhone's music plate pause while the Mac's screen sleeps, and run once at wake.
+- New in 0.16: every small script the app runs (dark mode, mute, Spotify, the Finder's bin, eject) has a time limit of 5 seconds (60 seconds for the Finder's "empty the bin", so its own question can be answered) and runs away from the app's main work. Before: Spotify, the Finder and the calendar could wait behind each other. The Mac's volume for the iPhone's music plate is read directly, not by a script every 5 seconds.
+- New in 0.16: typed text keeps emoji whole (it is cut only between whole characters), and a long text no longer holds the app up. When you quit, the app waits at most 1 second for a box that does not answer. Before: no limit.
+
+#### First time with the box
+
+- This part of Settings is for the first day with the real box, which is not yet tried.
+- Step 1: quit Elgato's app. Step 2: plug the box in. Step 3: if the Mac asks for Input Monitoring, allow it.
+- It shows the box's answer in plain words, and a button to show the box diary (the box log), in case something does not work.
+- New in 0.15: the box diary also notes the last digits of the box's serial number, the first picture sent (its size, and whether it was sent) and the first key heard (which place, down or up). It also says what to do if no key press shows up.
+
+#### On your iPhone
+
+- Deck Mate for the iPhone shows the same 15 keys as the box, in the same places and with the same pictures. It follows the page group and page the Mac shows, so it changes when the app in front changes.
+- Tap a key on the iPhone and the Mac does it, exactly as if you had pressed it on the box. The keys on the Mac screen do not hide because of a tap on the iPhone.
+- The iPhone finds your Mac by itself when both are on the same Wi-Fi: at home, in a hotel, or with the Mac on your iPhone's hotspot. Without a shared Wi-Fi it also tries to reach the Mac directly, like AirDrop, but that is not proven yet.
+- The first time, the Mac asks: "“iPhone name” wants to use your keys. Allow?" and shows a 4-digit number. The iPhone shows the same number. Choose Allow only if both numbers are the same. After that the Mac remembers the iPhone. If you choose Don't Allow, the iPhone shows "Ask again".
+- Allow takes a click with the mouse: Return and Escape both mean "Don’t Allow".
+- Since 0.8 the link between the Mac and the iPhone or iPad is private: everything is scrambled from the first moment, so on a shared Wi-Fi nobody can listen in or press your keys. Mac 0.8 needs the iPhone and iPad app at 0.11 or later.
+- The pictures are drawn by the Mac, so keys that open an app show the real app icon.
+- New in 0.4 (the Mac must be at 0.4 too): the keys sit low on the iPhone, near your thumb, with the place line on top. Swipe left or right on the keys to change page. Small dots under the keys show which page you are on. There are no dots inside a folder or when there is one page.
+- Tap the top line (the name of the page group) for a menu: "Automatic", or hold one of the page groups, the same as the Mac's menu.
+- A key you press lights up on the iPhone, whether you pressed it on the box, on the keys on the Mac screen or on the iPhone.
+- After a tap, a short note at the bottom says what ran, for example "Opened Mail" or "Raycast: Clipboard history". If the Mac could not do it, the note is red with a warning drawing, for example "The app is not on this Mac" or "The Mac has not allowed key presses yet".
+- The iPhone screen follows day and night: light grey by day, dark by night. The keys stay as drawn.
+- After 20 seconds of "Looking for your Mac…" a card explains: turn on Personal Hotspot on the iPhone and pick the iPhone in the Mac's Wi-Fi menu. It has the button "Open Settings" and a close (x) button that hides the hint.
+- If the iPhone says "Looking for your Mac…": check that the Mac app is open, that Wi-Fi and Bluetooth are on, that the iPhone is close to the Mac, and that Local Network is allowed for Deck Mate in the iPhone's Settings, Privacy & Security, Local Network.
+- New in 0.7 (the Mac at 0.7 and the iPhone or iPad app at 0.9): the Mac tells a connected iPhone or iPad when its screen goes to sleep and when it wakes. With the switch "Dark while the Mac sleeps" in the iPhone's or iPad's Settings (on at first), the device goes black with a small moon and "Mac asleep", may lock itself, and brightens when the Mac wakes. One tap shows the keys again. The "Recent app" and "Ask AI" keys show and work on the iPhone and iPad too, drawn by the Mac.
+- New in 0.5 (the Mac at 0.5 and the iPhone or iPad app at 0.7 together): own keys, the favourites row, the Mac at a glance and the music strip (today a small music button; see below). See the next part.
+- New in 0.15 (the Mac at 0.15 and the iPhone or iPad app at 0.17): the Mac sends only the keys that look different. With a running timer, stopwatch or focus round, one small picture arrives each second, instead of all fifteen (about 300 KB). The iPhone or iPad asks "are you there?" every 5 seconds and the Mac answers. The Mac closes the line of an iPhone or iPad it has not heard from for 20 seconds, and the device then looks for the Mac again. With the app at 0.16, everything works as before.
+- New in 0.17 (the Mac at 0.17 and the iPhone or iPad app at 0.19): "Several pages at once", for using the iPhone or iPad without the box. With the switch on in the phone's Settings, Showing, the iPhone shows 2 pages side by side (30 keys) and the iPad 4 pages (60 keys), each with its page name above it. The first page is the page you are on; the others are the next pages of the same page group. It goes round: after the last page it continues with the first. In a folder, the folder shows first and its own top page is not repeated. A page without a name shows as "Page 2", "Page 3" and so on. (Since 0.17.1 folders can fill empty spots, see below.) A tap on any key does what that key does. The Mac sends all of them: it understands link version 9 (the new, longer way the Mac and the phone talk). With an older phone, everything works as before. The box, if it is plugged in, keeps showing just the first page, and so do the keys on screen on the Mac. New in 0.17.1 (the Mac at 0.17.1 and the iPhone or iPad app at 0.19.1): when the page group has fewer top pages than the device shows, its folders fill the empty spots, in their order in Set up keys; so "AMS Deck", with only the page Home and some folders, shows Home, Apps, Tutorials and Raycast on an iPad (before: only Home). A Back key on a folder shown this way goes to the page the folder belongs to, which then becomes the first page. The phone also arranges the pages in whichever way gives the biggest keys (2 pages on an iPad sit one above the other, 3 pages may sit two above one). The Mac decides which pages show, so this needs the Mac at 0.17.1. New in 0.19: you can place the pages yourself in Set up keys, see "Choose which pages show together" above.
+
+#### On your iPhone and iPad, 0.5
+
+- My own keys. In Settings on the iPhone or iPad, the new card "Keys" is at the top. "Follow the Mac" is as before: it shows the page group and page the Mac shows. "My own keys": pick a page group, and the iPhone or iPad then moves through that group on its own: pages, folders and Back, at its own place.
+- With own keys, the Mac's keys on screen and the box stay where they are. A tap on the iPhone still makes the Mac do what the key says. Keys pressed elsewhere do not light up on a device with its own keys.
+- Swipe up or down, or use the menu in the top line, to change your own page group. It is remembered on the device. With own keys there is no lock and no "Automatic" in that menu. If the group you picked is gone, the default group shows.
+- The Mac keeps one place for each connected device, for as long as it is connected. After it connects again, the device starts at the first page of its group.
+- The favourites row: 5 keys under the 15 that stay on every page and every page group. A switch "Favourites row" in Settings (on at first). It shows only when at least one favourite is set.
+- Long press works on the iPhone and iPad too: hold a key with a white dot for half a second. You feel a stronger buzz.
+- New in 0.20: the double press works on the iPhone and iPad too: tap a key with a "×2" twice within a third of a second. The Mac does the waiting, so an iPhone or iPad app 0.31 gets the double press too.
+- New in 0.20 (Mac) with the iPhone and iPad app 0.32: a button "Explain" on the phone says in words what a key does, without pressing it. The Mac sends the words, so the button needs this Mac at 0.20. See "What a key says it does" below.
+- Mac at a glance. Today (since the app 0.14) the iPhone or iPad shows one small pill with the name of the app in front on the Mac, for example "Safari". The Mac's battery was dropped from it. A switch "Mac at a glance" in Settings (on at first).
+- Music button. Since the app 0.13 there is one small round music button, beside the settings button, that opens a plate with song and artist, play or pause, next, quieter, the volume in percent, and louder. One tap on quieter or louder moves the volume by 6 points. It works with Spotify and Apple Music. A switch "Music button" in Settings (on at first). Before, this was a strip above the keys.
+- The plate says "Nothing playing yet" until the next change of song or pause after the Mac app has started, because the Mac hears about it from the player only when something changes.
+- Play or pause and next use the same one-time Accessibility permission on the Mac as music keys. Volume needs no permission.
+- The Mac looks at its volume every 5 seconds, but only while such a device is connected.
+- Older versions. These new parts need the Mac at 0.5 and the iPhone or iPad app at 0.7. An iPhone or iPad at 0.7 with an older Mac works as before: its Settings say "Needs AMS Deck Mate 0.5 on the Mac" in the Keys card, and the new parts stay hidden. A Mac at 0.5 with an older iPhone app works as before, and the white dot still shows on the key pictures.
+- Not yet tried: long press on the real box, long press on the real iPhone and iPad, and play or pause from the strip.
+- New in 0.6 (the Mac at 0.6 and the iPad app at 0.8): on an iPad held on its side, the keys sit on the right and a navigation picture on the left shows every page group with every page and folder as a small picture of its 15 keys. Tap one and the keys go there. When the iPad follows the Mac, the Mac goes there too and that page group is locked until you choose "Automatic". With own keys only the iPad's own place moves. A switch "Navigation picture" in the Keys card in Settings turns it off. The Mac draws the pictures. With an older Mac it stays hidden.
+
+#### The iPhone card in Settings
+
+- In the Mac's Settings there is a card "iPhone".
+- The checkbox "Let an iPhone use these keys" is on to start with. Switch it off and no iPhone can use your keys.
+- Under it you see the iPhone that is connected right now, and the list of allowed iPhones. "Forget" next to one takes the permission back. That iPhone has to ask again.
+- Since 0.8, every iPhone and iPad that used the Mac before has to be allowed once more, with one click on the Mac. After that it is as before.
+- The first time, the Mac may ask to "find devices on local networks". That is this feature. Answer Allow.
+- New in 0.15: strangers on the same Wi-Fi. A device you have not allowed is asked about once per connection (before: again and again). At most 3 such devices are connected at once, and at most 2 wait to be asked about. A stranger's line is closed after 30 seconds, unless you are being asked about it right now. The window "wants to use your keys" closes by itself when that device goes away. After three "Don't Allow" within 10 minutes, nobody new is asked about for a while. The Mac reads nothing larger than a few lines of text from a phone. Your own iPhone and iPad, already allowed, always find room.
+- New in 0.15: a hidden door is closed. Before, the app had a door meant for checks, through which other programs on the Mac could press keys by a message. The app as you use it now listens to nothing of the kind.
+- New in 0.16: the secret of each allowed iPhone or iPad now lives in the Mac's Keychain (its safe for passwords), one entry for each device, instead of in the app's settings. The names stay in the settings. It moves over by itself and never shows a password window. If the Keychain cannot be used, the secret stays where it was and a note goes into the box diary. "Forget" removes it. Not yet proven across a future new build of the app.
+
+#### Signs in this app
+
+- Marks and colours on the keys, the keys on screen and the screens of this app, each with one meaning. If you meet a mark that is not here, it is a bug.
+- Small red triangle in a key's top right corner: that key is broken. Its app, file, folder, Raycast command, folder page or page group is gone. "Check keys" lists it.
+- Small white dot in a key's top right corner: the key has a long-press action. Hold it for half a second.
+- Small white "×2" in a key's top right corner (new in 0.20): the key has a double press. Press it twice within a third of a second. It sits to the left of the place of the dot, and a key can show both.
+- Small round white mark with a letter or number in a key's top left corner (1 to 5, Q to T, A to G): the key can be pressed with that letter right now. It shows only on the keys on screen and only while they have the keyboard.
+- White frame round a key in "Set up keys": the key you are editing.
+- Small lock in the top line of the keys on screen: the page group is locked. It stays until you choose "Automatic" in the menu.
+- Words in the top line of the keys on screen: "Search" (find a key by its name), "Set up" (opens Set up keys) and "Hide" (closes the keys on screen and takes nothing away). They are words, not pictures. Hide has no cross.
+- Numbers 1 to 4 in the box "Several pages at once" in Set up keys: the place on an iPad on its side (1 top left, 2 top right, 3 bottom left, 4 bottom right). An iPhone shows 1 and 2. They are places, not a count.
+- Cross in Set up keys (beside an app, a page or a key): remove it. The cross means "remove" and nothing else anywhere in this app.
+- "+ Page group" (beside "Page groups") adds a page group. "+ Page" (after the page names) adds a page to the page group you are in. They are two different buttons with two different words.
+- Words with a degree sign on a key, "Chip 56°" (new in 0.21): the Mac's chip temperature in whole degrees, read from AMS Fan Menu. "Chip –" means there is no fresh reading (AMS Fan Menu is not running, or is older than 0.6). It is a figure, not a switch, so this key has no switch mark; the switch mark keeps its one meaning, filled = on, outline = off.
+- Words with a number on a key, "Fans 1,650" (new in 0.22): the speed of the faster fan in turns per minute, read from AMS Fan Menu. "Fans off" = every fan stands still. "Fans –" = there is no fresh reading (AMS Fan Menu is not running, or is older than 0.6). It is a figure, not a switch, so this key has no switch mark either; the switch mark keeps its one meaning, filled = on, outline = off.
+- Green "Done" on a "Training today" key (new in 0.23): all of today's training sessions are done. Green is used here as on the other keys, for good and all fine. A key in the green of AMS Triathlon Training = a session to do or a rest day (before 0.28: teal). Grey-blue key = nothing fresh to show ("–" and "Open Triathlon", never yesterday's session) or nothing left to do and one missed ("Missed"). It is never red.
+- "+1" behind the words on a "Training today" key, "Run · to do +1" (new in 0.23): one more session waits today. "–" in large words: nothing fresh to show, a press opens AMS Triathlon Training.
+- Amber, green or grey-blue on a "Steward: to decide" key (new in 0.25): amber = bank rows wait in To decide (the number in large figures), green = "0" and "all decided", grey-blue = no fresh count ("–" and "Open Steward", or no count for 36 hours). It is never red.
+- Words on a fan key (changed in 0.20): "Cool · 8 min" on the key that is on means the minutes left; "Cool 10 min" on a key that is off means what a press gives; "Cool 1 min" is a key that gives 1 minute (new in 0.29). "Cool" alone means on with no end. A fan key with a small "×2" gives 1 minute on a double press (new in 0.29).
+- Key-sized frame in purple with the word "Hub", "→ Life" or "→ Now" (new in 0.26; iPad held on its side with "Several pages at once" on, under the Favourites): goes to a start screen. "Hub" on an app page goes to the first Hub (Now); "→ Life" or "→ Now" on a Hub goes to the other Hub. Hold it for the list of all page groups. Purple means pages in this app, and it still does.
+- Warning triangle in Set up keys: something on that key needs your attention, with the reason beside it.
+- Coloured tiles: apps in the colour of their own icon (since 0.27; before: blue), links raspberry (since 0.28; before: teal) or, for a link to an app or a website, the colour of that app or of the site's icon, Raycast red, shortcuts and switches purple, typed text and timers amber, music and sound green, moving around grey-blue. A colour that changes with a value (Body Battery, Stress, Focus rounds, Free until, Mac at a glance) is explained in the part for that key. Red on a key means real trouble only.
+- A key in a colour that is not one of the kind colours above (new in 0.24; since 0.27 an app key too wears its app's colour): it wears a colour of its own, usually the colour of a part of another app, for example the colour of Budget in AMS Financial Steward. Signal colours (green, amber, red, and grey-blue for old facts) are never replaced by a colour of your own.
+- A Live key in the colour of the app it opens (new in 0.28; before: teal) = nothing special is going on. The Garmin keys wear the blue of the AMS Garmin board app, weather and sun keys Weather's blue, "Training today" the green of AMS Triathlon Training, "Recent file" the colour of the app that opens the file. The signal colours stay: green = good or done, amber = waits for you or low, red = bad, grey-blue = no fresh numbers.
+- Raspberry key (new in 0.28; before: teal) = a link with no icon of its own yet: a website with no icon, an icon that has not arrived, or no internet. A link to one of your apps wears that app's colour; a link to a website wears the colour of its icon.
+- Grey-blue number on a glance key: the number is old (a Garmin number more than 3 hours old, a Weather key more than 2 hours old).
+- Small dot beside a name in Settings: green or tick-like means allowed or on, red means not allowed or off. The words beside it say which.
+- Link dot on the iPhone and iPad: green means connected to the Mac, amber means looking for the Mac or waiting for it to allow this device, red means the Mac said no. A small lock beside it means the line is private. These are shown on the iPhone, not on the Mac.
+- Small light-grey ring in a key's bottom-left corner (new in 0.27): the key asks first. Press it once, then press again within 3 seconds. It sits in the bottom-left corner, so it is never mixed up with the white dot and the "×2" at the top right.
+- Red key with the word "Sure?" and "Press again" under it (new in 0.27): the key is waiting for your second press, for 3 seconds. Press it again and it does its job; do nothing and it goes back and nothing happens. Red here means "waiting for you", not trouble.
+- An app key in the colour of its app, for example green, dark lilac or graphite (new in 0.27): the colour is read from the app's own icon and says which app it is. It is not a signal. Blue no longer means "app" on its own.
+
+#### What the Mac asks for
+
+- Accessibility, once, for keys that press a keyboard shortcut, type text, paste a last copied text or control music and sound. Settings shows whether it is allowed and has an "Allow…" button.
+- The Mac may also ask for Input Monitoring when the box is first plugged in.
+- New in 0.11: "Next event" makes the Mac ask once whether Deck Mate may see your calendar (Allow Full Access; it only reads). "Due today" made the Mac ask once whether Deck Mate may control OmniFocus (until 0.13; not needed since 0.14). The "Desk" key and the "Album cover" key use the Accessibility yes. Weather, Album cover and Body Battery ask the Mac nothing.
+- New in 0.12: nothing new is asked. "Free until" uses the same calendar yes as "Next event". The Garmin, Mac at a glance, World clock and Sunrise and sunset keys ask the Mac nothing.
+- New in 0.13: "Join the meeting" uses the same calendar yes as "Next event" and only reads. "Empty the bin" makes the Mac ask once whether Deck Mate may control the Finder. "Spotify playlist" makes the Mac ask once whether Deck Mate may control Spotify. "Paste as plain text" uses the Accessibility yes. Choose Allow each time. The other new keys ask the Mac nothing.
+- New in 0.14: nothing new is asked. The PARAGON keys and "Due today" only read a small file of PARAGON and open PARAGON. "Focus rounds" opens PomoTimer in the browser. "Due today" no longer needs the question about controlling OmniFocus. A "Spotify playlist" cover only needs the internet.
+- New in 0.15: nothing new is asked. "Raycast and links" asks the Mac nothing; Raycast itself asks once about the folder you add.
+- New in 0.16: nothing new is asked. The Keychain move shows no password window. The new keys (Breathing pacer, Progress bar, Often used, Now on my plan) ask the Mac nothing, and nor does the first run of Apple's Shortcuts actions.
+- New in 0.23: the "Training today" key reads one more small file of another app, "today-note.json" of AMS Triathlon Training. The first time, the Mac asks whether AMS Deck Mate may access data from other apps (the same question as for PARAGON's file). Choose Allow. The key never writes there.
+- New in 0.25: the "Steward: to decide" key reads one more small file of another app, "deck-note.json" of AMS Financial Steward (only the count of rows and the time). The first time, the Mac may ask whether AMS Deck Mate may access data from other apps (the same question as for the other two files). Choose Allow. The key never writes there.
+
+#### Settings
+
+- Open it from the menu. It has three tabs: "Settings", "How it works" and "What's new".
+- Since 0.4 "Settings" is a short list on the left with one part at a time on the right, instead of one long page. The parts are: The box, First time with the box, Keys on screen, iPhone, Page groups, Check keys, Key use (new in 0.10), Raycast and links (new in 0.15), Keys (new in 0.27), This Mac, From Elgato and Where it is kept.
+- They hold the box and brightness, change page group with the app in front, the keys on screen (where they show, hide after a key, size), the iPhone card, open at login, permissions, bring over again and the check for broken keys.
+- The version number, Quit and Done stay at the bottom.
+- New in 0.16, no new parts, but new lines in old ones: the box's evening dimming in "The box"; the warning about Control-Option-D in "Keys on screen"; the card "A key for <app>?" at the top of "Key use"; and in "Where it is kept" the words about the key pictures in the iCloud copy.
+- New in 0.17, no new parts: the iPhone card is unchanged. The Mac now understands link version 9 (several pages at once on an iPhone or iPad); nothing to switch on here.
+- "Open at login" (in "This Mac"): while it is on, the Mac opens AMS Deck Mate every time you log in. New in 0.16.1: the app also keeps a second, separate start order with the Mac, called the keeper. It opens the app at every login even if the Mac's own login list fails, and it opens the app again by itself if it ever stops unexpectedly (usually within a second; the Mac may wait up to 10 seconds). Before, the app stayed gone until you opened it by hand, and so did the box, the keys on screen, the Raycast commands and the iPhone link.
+- If you quit the app yourself with "Quit", it stays closed until you open it or until the next login. Switching "Open at login" off takes the keeper away too. At every start the app checks that the keeper is in place and puts it back if it is missing.
+- If you open the app by hand while "Open at login" is on, it closes and comes back about a second later. That is normal: it hands itself over to the keeper so it is always protected. A link that opened the app in that very moment (for example a Raycast command while the app was closed) is not carried over, so press it once more.
+- In System Settings, General, Login Items & Extensions, AMS Deck Mate now shows in two places: under "Open at Login" and under "Allow in the Background". Leave both on. The first time, the Mac may show a note "AMS Deck Mate added items that can run in the background". That is the keeper.
+- New in 0.27: a new part "Keys" with one choice, "App keys": "App colour" (standard) or "Whole icon". With "App colour" a key that opens an app takes the main colour of its app's icon, with the icon in the middle and the name below. With "Whole icon" the app's icon fills the whole key and the name stands on a dark strip at the bottom. Before: every app key was the same blue. The choice changes the box, the keys on the Mac screen and the iPhone and iPad together. A key with a colour of its own keeps it in both choices.
+
+#### Where things are kept
+
+- Your setup is one file on this Mac, in the folder "AMS Deck Mate" inside Application Support.
+- Each save first keeps the previous file as a safety copy in a "Backups" folder beside it. Before 0.15 only the newest 20 were kept, so an hour of editing pushed out yesterday's state, and copies with names of their own took up some of the 20. Now three things are kept: the newest 20; plus the last copy of each of the last 30 days; plus a copy that ordinary saving never pushes out, made just before a page group or a page is deleted, before Elgato's keys are brought over, and before an earlier state is put back. The newest 10 of these are kept; their names start "deck kept". Copies with other names are never removed.
+- Since 0.8, Settings, "Where your setup is kept", has a button "Bring back an earlier state…". It opens a list of the safety copies, newest first, each with its date and time and for example "3 page groups · 47 keys". Pick one and choose "Bring back", or Cancel (Escape is Cancel).
+- Before it brings one back, your setup as it is now is kept as a safety copy, and Undo (Command-Z) also takes it back.
+- New in 0.9: once a week the Mac also puts a copy of your keys file into iCloud Drive, in a folder called "AMS Deck Mate". Each copy is named by its day, for example "deck 2026-11-16.json". If this Mac is lost or broken, your keys are still there.
+- The newest 8 copies are kept, about two months. Older ones are removed.
+- In Settings, "Where your setup is kept", there is a switch "Keep a weekly copy in iCloud Drive" (on at first), a line "Last copy: <date and time>" (or "No copy yet") and a button "Copy now".
+- The first time, the Mac asks once whether AMS Deck Mate may use iCloud Drive. Choose Allow.
+- If iCloud Drive is not switched on on this Mac, Settings says so and nothing is copied.
+- "Bring back an earlier state…" now also lists the iCloud copies, marked "iCloud".
+- Only the keys file and, since 0.16, the key pictures go to iCloud Drive. Your copied texts and the permissions for iPhones never do.
+- If your keys file is damaged, Deck Mate now repairs itself at start. It brings back the newest safety copy that can be read, keeps the damaged file in the Backups folder as "damaged <date>.json", and shows a message saying which copy (date and time) it brought back. If no copy can be read, it starts with empty keys and says so.
+- New in 0.15: when no copy on the Mac can be read, the damaged file is also repaired from the weekly copy in iCloud Drive. Before: the iCloud copies were listed but never used for repair. A Mac with no keys file at all, for example a new Mac, takes the newest weekly iCloud copy by itself and says so at the start.
+- New in 0.15: a keys file that can be read but holds no page group at all (an emptied file) now counts as damaged and is repaired. Before: it was taken as an empty setup and saved over.
+- New in 0.15: an older app with a newer file. A key of a kind this version does not know shows as empty and does nothing, but it is written back exactly as it was, so a newer Deck Mate finds it again. Before: it was turned into an empty key for good. The file's format number is now 2 and is never lowered. When the file is from a newer Deck Mate, the app says so at the start.
+- The box diary in "~/Library/Logs/AMS Deck Mate" is trimmed at each start: when it has more than 1,000 lines, only the last 500 are kept.
+- New in 0.16: a failed save says so. A window "The last change could not be saved" says: "The last change to your keys could not be saved. Your keys keep working, and Deck Mate tries again with every change." It comes once for each run of failures, a note goes into the box diary, and the next good save clears it. Before: a failed save went unseen.
+- New in 0.16: the weekly iCloud copy also holds the key pictures, in a folder "Pictures" inside the iCloud folder (only new or changed files go). Before: only the keys file was copied, so a key picture was lost with a Mac. Missing pictures come back, never over a picture that is there, with "Bring back an earlier state…" from an iCloud copy, with the self-repair from iCloud, and at the start on a new Mac.
+- What a restore does not bring back: how often keys were pressed, counters, stopwatches and a running focus round, the allowed iPhones, the locked page group, window places, recent apps, switch states, and the Settings choices that are kept outside the keys file.
+- New in 0.16: the file's format number is now 3, instead of 2, because a page group can have hours and the box an evening brightness. It is never lowered. An older Deck Mate that meets the new file keeps saying at its start that the file is from a newer one.
+- Apart from the weekly iCloud Drive copy, which holds the keys and their pictures, nothing leaves your Mac.
+
+### iPhone and iPad app
+
+#### What this app is for
+
+- Deck Mate shows the keys of your Mac's Stream Deck on the iPhone: the same 15 keys, in the same places and with the same pictures. Since 0.7 it can also show a row of 5 favourites, the app in front on the Mac, and what is playing on the Mac.
+- Tap a key and your Mac does it, exactly as if you had pressed it on the box.
+- It needs the AMS Deck Mate app open on your Mac.
+
+#### Settings
+
+- Open Settings with the gear. It is at the top right; since 0.13, with the iPad held on its side, it is at the bottom left; since 0.16, with the iPhone held on its side, it is in a narrow column to the right of the keys, at the bottom corner. Every choice applies at once and is remembered on this iPhone or iPad. Done closes Settings. Since 0.7 the first part is "Keys".
+- Keys (since 0.7, at the top): "Follow the Mac" (as before) or "My own keys", and then, in the row "Page group", you pick a page group. See "My own keys" below. With an older Mac this card says "Needs AMS Deck Mate 0.5 on the Mac" and the new parts stay hidden.
+- Showing (since 0.18; before in Keys): a switch "Navigation picture" (on at first). It shows the page groups and pages as small pictures on the left of an iPad or iPhone held on its side (iPhone since 0.10). Since 0.20 a swipe to the left on the picture turns this switch off, and the purple "Pages" tab (or a tap on it) turns it on again; the switch always shows the same state. Since 0.22 a second switch right under it (called "Hide the picture by itself" since 0.23, before "Hide the picture after a minute"; on at first) hides the picture by itself when the device is on its side and nothing has been touched for a while; off, the picture stays until you swipe it away. New in 0.23: while that switch is on, a choice "After" under it sets the quiet time: 30 seconds, 1 minute (as before, the starting choice) or 2 minutes. It needs a Mac at 0.6. The note about holding a key for its long-press action now stands under Touch.
+- Look, Background: Day and night (light by day, dark by night, as before), Always dark, Night blue, Forest, Plum, Rust or Slate. The colours are deep, calm shades and the words turn light on them.
+- Look, A colour for each page group (under Background): every page group from your Mac is listed with its own choice, "Same as background" (at first) or one of the colours. When that group shows, the background takes its colour, so you see at a glance which one is up. It needs a Mac at 0.4 or later, because the list comes from the Mac. Before a Mac is connected the list says so.
+- Look, Key shape: Rounded (as before), Square or Pillow (very round corners).
+- Look, Gaps between keys: Narrow, Normal (as before) or Wide.
+- Look, Key size: Largest (as before) or A bit smaller (about 85 %, with more air around the keys).
+- Look, Where the keys sit: Bottom (as before), Middle or Top.
+- Clock, Clock above the keys (off at first): a large clock with the date in the free space above the keys. It only shows when there is room: on an iPad on its side there is room above the keys (not since 0.28 with "Several pages at once" on: the keys use that room); on an iPhone on its side there is none.
+- Clock, Resting clock: Never (at first), or after 2, 5 or 10 minutes without a touch. The keys then fade away and only a large dimmed clock with the date shows, like a desk clock. New in 0.18: the screen gets dim too, to about a quarter of the brightness you had (never below 5 %), and the keys are not drawn meanwhile. One tap anywhere brings the keys and your brightness back; that tap presses no key. Your brightness also comes back when you leave the app.
+- Clock, Rest sooner in the evening (new in 0.18, off at first): with its From and To times (21:30 and 07:00 at first; the time may pass midnight). Between them the resting clock comes after 1 minute without a touch, whatever Resting clock says, also when it says Never.
+- Touch, Tap buzz (on at first): the small buzz when a key is tapped. An iPad has no buzz.
+- Touch, Click sound (off at first): a soft click when a key is tapped. It follows the silent switch and the volume of the device.
+- Touch, Hold a key for half a second for its long-press action (keys with a small dot have one).
+- Touch, Tap a key twice within a third of a second for its double-press action (keys with a small "×2" have one; new in 0.32).
+- Touch, the button "Explain" (new in 0.32): tap it, then tap a key to read what it does, without pressing it. See "Explain" below.
+- Touch, Swipe up or down changes page group (on at first). When it is off, a swipe up or down does nothing. Swiping left or right for pages always works.
+- Showing, "What ran" note (on at first): the short note at the bottom after a tap. New in 0.18: a key that did not work always shows its red note, also when this switch is off. Since 0.11 it also shows the short note "Mac is back" when the Mac wakes from sleep, so the same switch hides both.
+- Showing, Page dots (on at first): the small dots under the keys. Since 0.28 there are none on an iPad held on its side with "Several pages at once" on (no room; the page names stand above the pages).
+- Groups (new in 0.36, standard "Frames"): how the pages shown side by side look: "Frames" (each page on a pale plate in its own colour with a thin frame), "Plates" (each on a light plain plate) or "Heading lines" (the name in the page's colour with a line under it, no plate). See "Several pages at once". Showing, Several pages at once (new in 0.19, off at first): on the iPhone 2 pages side by side, on the iPad 4 pages. Since 0.28 an iPad held on its side has its own layout with it on, with the biggest keys. See "Several pages at once" below. It needs a Mac at 0.17; with an older Mac the switch says so.
+- Showing, Keep the screen awake while connected (on at first). When it is off, the screen sleeps as usual.
+- Showing, Dark while the Mac sleeps (on at first, since 0.9): when the Mac's screen goes to sleep, this screen goes black with a small moon and "Mac asleep". See "Dark while the Mac sleeps" below. Needs a Mac at 0.7.
+- Showing, Warn when the battery is low (on at first): when the iPhone or iPad is at 20 % or less and not charging, a small amber line such as "Battery 18 % – plug in" shows centred under the heading, and also under the resting clock. It goes away when charging or above 20 %.
+- Showing, Favourites row (on at first; since 0.18 in Showing, before in Keys): the row of 5 round favourite keys under the 15 keys (since 0.21 a column on the left beside the "Pages" tab, while the navigation picture is hidden on a device held on its side; since 0.28 also a column at the right of the pages on an iPad held on its side with "Several pages at once" on). Since 0.29 every favourite has a thin gold ring round it. It only shows when at least one favourite is set on the Mac. Needs a Mac at 0.5.
+- Showing, Mac at a glance (on at first; since 0.18 in Showing): the name of the app in front on the Mac, as one small pill at the bottom middle, in the same green as the settings gear (since 0.13 a pill; since 0.14 without the battery; since 0.15 green instead of blue). Needs a Mac at 0.5.
+- Showing, Music button (on at first; since 0.18 in Showing): one small button: a green music note inside a thin green ring (since 0.27; the ring is never filled). With the iPad on its side it is at the bottom left (since 0.28, with "Several pages at once" on, at the right end of the thin line under the keys, beside Settings and Private); with the iPhone on its side it is in the narrow column beside the keys, second from the bottom. Tap it for a small plate that shows what is playing on the Mac, with buttons. Needs a Mac at 0.5.
+- New in 0.19: the small lock, music and gear buttons have a tiny word under them ("Private", "Music", "Settings"), and the coloured link dot has the word "Mac" under it (a tap still says in words what its colour means). See "Signs in this app".
+- Your Mac: shows which Mac is used, with "Forget this Mac" (see below). This part is unchanged.
+
+#### Finding your Mac
+
+- It finds your Mac by itself when both are on the same Wi-Fi: at home, in a hotel, or with the Mac on your iPhone's hotspot. Without a shared Wi-Fi it also tries to reach the Mac directly, like AirDrop, but that is not proven yet.
+- Wi-Fi must be on, on the iPhone and on the Mac. Some hotel networks keep devices apart; then put the Mac on your iPhone's hotspot.
+- The first time, the iPhone may ask to find devices on your local network. Choose Allow.
+- On an iPad: put the iPad and the Mac on the same Wi-Fi, for example both on your iPhone's hotspot (an iPad without mobile data has no hotspot of its own).
+
+#### Allowing the iPhone
+
+- The first time, the Mac asks: "“iPhone name” wants to use your keys. Allow?" and shows a 4-digit number. This iPhone or iPad shows the same number. Choose Allow on the Mac only if both numbers are the same.
+- After that the Mac remembers your iPhone and the keys appear by themselves. An iPad is asked the same way, once, and appears in the Mac's "iPhone" part in Settings by its name.
+- Since 0.11 the link to the Mac is private: everything is scrambled from the first moment, so on a shared Wi-Fi (hotel, café) nobody can listen in or press your keys. The number is there so nobody can sit in between.
+- Every iPhone and iPad has to be allowed once more after the update (one click on the Mac). The app 0.11 only talks to a Mac at 0.8 or later. With an older Mac it says "Update AMS Deck Mate on your Mac". An older app with the new Mac sees "said no".
+- Since 0.12, while this device is connected, a small lock drawing says the line to the Mac is private. Since 0.15 it is the same green as the settings gear and a little larger. Held upright it sits beside the status dot at the top left. Held on its side it sits in the line with the settings gear and the music button (gear, music, lock): on the iPad at the bottom left, and since 0.16 on the iPhone in a narrow column to the right of the keys, at the bottom, above the music button and the gear. A tap on it shows a small card: "Private line: nobody else on the Wi-Fi can read your keys or press them." A tap on the dot shows the connection card with the same sentence. The dot itself is the same green as the gear when connected, amber while looking or waiting, red when the Mac said no.
+- If the Mac was told Don't Allow, the iPhone shows "Ask again". Tap it and the Mac asks once more.
+- New in 0.18: while it waits for you to click Allow, after 30 seconds the card adds a line: wake the Mac and look for the window "… wants to use your keys", with a button "Ask again" that asks the Mac once more.
+- New in 0.18: the permission your Mac gave this device is now kept in the device's safe store (the Keychain), only on this device, and moves there by itself; you are not asked to allow again. "Forget this Mac" removes it there too.
+- New in 0.18: when the Mac is away but still listed, the app looks again after 1, 2, 4, 8, 15 and then every 30 seconds, instead of every second. It is back to 1 second when a line worked, when you return to the app, with Ask again, and when the Mac shows up again.
+- New in 0.17: the line "Update AMS Deck Mate on your Mac" only comes up when the Mac was reached and did not answer two tries in a row. A sleeping Mac or a Wi-Fi blip no longer brings it up. "Ask again", and coming back to the app, start the count afresh.
+
+#### Tapping keys
+
+- A tap on a key makes the Mac do it. The keys on the Mac's own screen do not hide because of your tap.
+- A key that opens a folder, goes back or moves to another page changes the keys on the iPhone and on the Mac together.
+- A key that opens an app shows the real app icon, and its name when it has no words of its own. The Mac draws all the pictures.
+- The iPhone keeps its screen on while it is connected, except while the Mac sleeps (since 0.9, see "Dark while the Mac sleeps"). It works upright and sideways.
+- On an iPad (since 0.5) the keys are large, low and centred, in all four ways round; since 0.5.1 they grow as far as the screen or window allows. On a newer iPad the app can open as a floating window: make it large once with the window's green button (or drag its corner) and the iPad remembers it. Everything else works the same.
+- Since 0.4 the 15 keys sit low on the screen, near your thumb, with the place line on top.
+- Held on its side (since 0.10), the iPhone puts the note on what a key did and the navigation picture in a panel on the left, so the keys get the whole height on the right and are much larger. Before 0.16 the top line (status dot and page group name) stood in that panel too, above the picture. Since 0.16 the top line stands in one line in the middle above the keys, with the status dot right in front of it, in the free room that was already there, so the keys keep their size and place. Also since 0.16 the pill with the app in front, the lock, the music button and the settings gear sit in one narrow column to the right of the keys, in the empty strip by the screen's edge: the pill at the top, in line with the top keys, turned on its side; the lock, music button and gear at the bottom, in line with the bottom keys, one above the other with the gear lowest, in the corner. The keys keep their size and place, and the left panel holds only the navigation picture, which now starts at the very top and uses the whole height of the panel (a low battery line or the note on what a key did, when shown, still appear above it). If the iPhone is turned the other way, with the camera cut-out on the right, the column moves to the free strip at the left edge of the screen, so nothing hides behind the cut-out. In 0.13 to 0.15 these buttons sat at the bottom of the left panel, which cut the picture short; before 0.13 the music button and the gear were in the top line. New in 0.24: while the navigation picture is hidden, the heading line over the keys (page group · page, with the coloured link dot) steps aside, so the keys get its height too: from 96 to 106 points. The link dot moves to the top of the narrow column beside the keys, above the Mac app, lock, music button and gear, and a tap on it still says in words what its colour means. The page dots under the keys still show which page you are on, and the page group's name shows again when the picture comes back. An iPad keeps its heading (since 0.28, with "Several pages at once" on, an iPad on its side shows it small and bold in the thin line under the keys).
+- Swipe left or right on the keys for the next or previous page. Small dots under the keys show which page you are on. There are no dots inside a folder or when there is one page, and none on an iPad held on its side with "Several pages at once" on (since 0.28; the page names above the pages show where you are). Since 0.30, on that iPad screen, a swipe that starts at the far left edge (within 32 points) pulls the navigation picture in instead and does not change the page.
+- A key you press lights up, whether you pressed it here, on the box or on the Mac's screen.
+- After a tap a short note at the bottom says what ran, for example "Opened OmniFocus" or "Raycast: Clipboard history". If the Mac could not do it, the note is red with a warning drawing and always shows, for example "The app is not on this Mac" or "The Mac has not allowed key presses yet".
+- The screen follows day and night: light grey by day, dark by night. The keys stay as drawn.
+- These new parts need the AMS Deck Mate app at 0.4 on your Mac. The parts new in 0.7 (own keys, long press, favourites, Mac at a glance, music button) need it at 0.5.
+- New in 0.36 (needs the Mac at 0.27): a key that asks first shows a small light-grey ring in its bottom-left corner. Tap it once: it turns red and says "Sure?" with "Press again" under it, for 3 seconds. Tap it again within the 3 seconds and it does its job; wait and it goes back and nothing happens. It is the same for the favourites, and for a long press or a double press whose action asks first (the second press then does that action). Quit all apps, Empty the bin, Eject all disks, Lock, the switch that lets the Mac sleep or keeps it awake and Raycast's "Hide all apps" ask first by themselves; on the Mac, in Set up keys, any key can be set to ask first. Before: Quit all apps, Empty the bin and Eject all disks opened a question on the Mac.
+- New in 0.36 (needs the Mac at 0.27): a key that opens an app has the colour of its app's icon (a green icon gives a green key, a lilac icon a dark lilac key). Before: every such key was the same blue. A light colour is made deeper, a green-blue is moved to a true green or blue and a black-and-white icon gives a dark graphite key. On the Mac, Settings, Keys, "App keys" can be set to "Whole icon": the icon then fills the whole key with the name on a dark strip at the bottom. The Mac draws the keys, so the iPhone and iPad show whatever the Mac chose. With an older Mac the keys keep the old blue.
+
+#### Page groups follow the Mac
+
+- The iPhone shows the page group and page the Mac shows. When the app in front on the Mac changes and the page group changes with it, the iPhone changes too.
+- To use a different page group, open Settings and use the row "Page group" in the Keys card (since 0.10). Its chips are "Automatic" and one chip for each page group, the same as the Mac's menu. A group you pick locks: it stays until you choose "Automatic", and a small lock drawing shows on its chip. The name at the top is only a heading; tapping it does nothing. You can also change it on the Mac, or tap a key that switches page group.
+- Swipe up or down on the keys to look at the next or previous page group. Since 0.10.1 this does not lock it: you stay on "Automatic", and the next time a different app comes forward on the Mac, the keys follow that app again. If a group was locked before the swipe, the swipe unlocks it. Only picking a group in Settings, or tapping a page in the navigation picture, locks. Needs the Mac app at 0.7.1; with an older Mac app a swipe still locks, as it did in 0.5.1 to 0.10.
+
+#### My own keys
+
+- In Settings, the card "Keys" at the top has two choices. "Follow the Mac" is as before: this iPhone or iPad shows the page group and page the Mac shows.
+- "My own keys": pick a page group in the row "Page group". This iPhone or iPad then moves through that group on its own: pages, folders and Back, at its own place.
+- The Mac's keys on screen and the box stay where they are, and the Mac still does what the tapped key says. Keys pressed elsewhere do not light up here.
+- Swipe up or down on the keys, or use the row "Page group" in Settings, to change your own page group. It is remembered on this device. With own keys there is no lock and no "Automatic" chip in that row. If the group you picked is gone, the default group shows.
+- The Mac keeps one place for each connected device, for as long as it is connected. After it connects again, the device starts at the first page of its group.
+- Needs the AMS Deck Mate app at 0.5 on the Mac. With an older Mac, the Keys card says "Needs AMS Deck Mate 0.5 on the Mac" and the app follows the Mac as before.
+
+#### The navigation picture
+
+- On an iPad or an iPhone held on its side (wider than tall; the iPhone since 0.10), the keys sit on the right and, in the panel on the left, a picture shows every page group with every one of its pages and folders as a small picture of its 15 keys, with the page's name under it.
+- The page showing now has a blue frame. Since 0.16 each page group sits in its own framed panel: its name is white bold words on a full-colour ribbon across both small pages, purple for the page group you are in and grey-blue for the others, and the panel behind the pages is softly tinted in the same colour. Before 0.16 the name was a plain small word above the pages, purple or grey. The list scrolls when it is long.
+- Tap a small page and the keys go there. When the iPad follows the Mac, the Mac goes there too and that page group is locked until you choose "Automatic" in Settings, Keys, row "Page group". With "My own keys", only the iPad's own place moves, and the page group you picked is remembered.
+- An iPad or iPhone held upright shows no picture, because there is no room.
+- In Settings, the switch "Navigation picture" in the Showing card (on at first) turns it off.
+- New in 0.20, only with the device on its side: swipe to the left on the navigation picture to hide it. The picture follows your finger and slides off to the left, and the keys grow into the room it leaves, live, as you drag (they grow when the width is what holds them back: on an iPad without the favourites row, from about 210 to about 246 points, about a sixth bigger. With the favourites row on, and on an iPhone, the keys are already as tall as the screen allows, so they keep their size and the picture simply makes room). Let go and it springs away by itself; let go early (less than a third of the way, and no quick flick) and it springs back open.
+- When it is hidden, a thin purple tab stands at the left edge, as tall as the keys, with the word "Pages" running up it and a small grip mark. Tap the tab, or pull it to the right: the picture follows your finger out again, the keys shrink back, and it springs into place. The tab is the same purple as the ribbon of the page group you are in. Since 0.22 the word "Pages" is bigger (15-point bold type, before 12-point) and the tab is 28 points wide (before 22). Since 0.21 the tab is exactly as tall as the keys, its top and bottom in line with them, on the iPhone too (before, on the iPhone it ran the whole height of the left side, from the top of the screen).
+- New in 0.21: while the picture is hidden and the favourites row is on, the favourites stand in a column of five round keys right next to the tab (see "The favourites row"), and the 15 keys grow. On an iPhone the tab also sits about 12 points closer to the screen's left edge, and the favourites column and the keys sit right next to it (before, the keys stood in the middle with a wide gap after the tab).
+- Swipes on the keys still change pages; only a swipe on the picture or on the tab hides or shows it. The swipe is the same as the Settings switch "Navigation picture": it turns that switch on or off, so it is remembered after the app closes.
+- New in 0.22: the picture also hides by itself. With the device on its side, after one minute in which nothing on the screen was touched, it slides away with the same spring as a swipe, the favourites move into the column and the keys grow. Any touch anywhere starts the minute again. Tap or pull the "Pages" tab to bring it back; it hides again after the next quiet minute. Hiding by itself turns the "Navigation picture" switch off too, so it stays hidden after the app is closed until you bring it back. In Settings, Showing, the switch "Hide the picture after a minute" (on at first) turns this off.
+- New in 0.23: you can pick the quiet time. In Settings, Showing, under the switch "Hide the picture by itself" (before 0.23 "Hide the picture after a minute"), the choice "After" offers 30 seconds, 1 minute (as before, the starting choice) or 2 minutes. It shows only while the switch is on. Also new: when the picture hides by itself (not when you swipe it away), the "Pages" tab nudges twice: it moves a little to the right and back two times, and its purple turns lighter for a moment, about a second and a half in all, so you see where the picture went. No glow, no sound. A swipe by hand does not nudge the tab.
+- New in 0.24: hold the "Pages" tab for about half a second and a small list of your page groups opens. Tap one to jump straight to its first page, without opening the picture. The group you are in says "(here)" after its name. A plain tap on the tab still brings the picture back.
+- Also new in 0.24: a soft tap feel, a light buzz, when the picture snaps away or comes back by your own swipe, pull or tap on the tab. It follows the switch "Tap buzz" in Settings, Touch (an iPad has no buzz). When the picture hides by itself there is no buzz.
+- Also new in 0.24, iPhone only, held on its side with the picture hidden: the heading line over the keys steps aside, so the keys get its height too (96 to 106 points). The link dot moves to the top of the narrow column beside the keys and still says in words what its colour means when tapped. The page dots still show your page; the page group's name shows again when the picture comes back. An iPad keeps its heading.
+- New in 0.25: on an iPhone held on its side with the picture hidden, the "Pages" tab also shows the name of the page group you are in, small and in lighter white, under the word "Pages" and running up the tab like it, so you still see where you are without the heading. A long name is shortened with "…". An iPad keeps its heading, so its tab shows only "Pages".
+- Also new in 0.25: a small purple hint "Hold for groups" under the bottom of the "Pages" tab says that holding the tab opens the list of page groups. It shows for 8 seconds each time the tab appears (the picture hidden by a swipe or by itself), the first 3 times only, and never again once you have used the list (held the tab and picked a page group).
+- New in 0.26: swipe up or down on the "Pages" tab (picture hidden) to go to the next or previous page group: up = the next one, down = the one before, the same as swiping up or down on the keys. It follows the Settings switch "Swipe up or down changes page group" (Touch): off there, off on the tab too. A soft buzz goes with it (switch "Tap buzz"), and on an iPhone the group's name on the tab changes with it. A tap still brings the picture back, holding still opens the list, and a swipe left or right still pulls the picture out. Also new: the hint "Hold for groups" is a lighter purple on a dark background, so it reads well at night.
+- On an iPhone, while the picture is hidden, the battery warning line and the note on what a key did move over the keys, at the top in the middle.
+- Since 0.13, on an iPad held on its side, the navigation picture is as tall as the keys: its top edge is in line with the top row of keys and its bottom edge with the bottom row of keys. Before, it started right under the top line, higher than the keys, and ran down past the page dots. When there are more pages than fit, it scrolls as before.
+- Since 0.16, on an iPhone held on its side, the navigation picture uses the whole height of the left panel, because the app pill, lock, music button and gear moved to a narrow column to the right of the keys and the heading moved above the keys. It is about 54 points taller than with the heading above it, so more page groups show without scrolling. While the picture is hidden (since 0.24) the heading is gone as well, so the keys use that height too.
+- New in 0.28: on an iPad held on its side with "Several pages at once" on, the picture does not stand beside the keys and there is no "Pages" tab at the left edge. The purple-framed "Pages" button among the favourites opens the picture as a small plate over the keys instead: tap a page there to go to it, and the plate closes. Hold the button for the list of page groups, as on the tab. New in 0.30: you can also slide a finger from the far left edge of the screen to the right, and the picture slides in over the keys; see "Several pages at once".
+- Needs the AMS Deck Mate app at 0.6 on the Mac. With an older Mac the picture stays hidden. Not yet tried on a real iPhone held on its side.
+
+#### Several pages at once
+
+- New in 0.19: "Several pages at once", for using the iPhone or iPad without the Stream Deck box. Switch it on in Settings, Showing (off at first).
+- With it on, the iPhone shows 2 pages side by side (10 keys across by 3 down, 30 keys) and the iPad shows 4 pages (two above and two below, 60 keys). Each page has its own small name above it.
+- The first page is the page you are on, as before. The others follow in the page group's order and it goes round: after the last page it continues with the first, so you see as many pages as fit (2 or 4), or fewer when the page group has fewer top pages. In a folder, the folder shows first and its own top page is not repeated. A page without a name shows as "Page 2", "Page 3" and so on. New in 0.19.1: folders fill the empty spots. When the page group has fewer top pages than the iPhone (2) or iPad (4) shows, its folders fill the rest, in their order in Set up keys. Example: "AMS Deck" has only the page Home plus folders, so the iPad shows Home, Apps, Tutorials and Raycast (4 pages, 60 keys; before 0.19.1 only Home, 15 keys). A Back key on a folder shown this way goes to the page the folder belongs to, and that page becomes the first one.
+- New in 0.19.1: bigger keys. The pages are arranged in whichever way gives the biggest keys: 2 pages on an iPad sit one above the other, and 3 pages may sit two above one. Before: always side by side (2 pages) or two above and two below (4 pages). On an iPad, "Notion" (2 pages) has keys of about 110 points instead of about 75, about half as big again.
+- A tap on any key does what that key does, as if you had pressed it on its own page. A key that opens a folder or another page moves the view: that page becomes the first one.
+- A swipe sideways moves one page on, as before. The favourites row and the navigation picture still show when they are on. The Stream Deck box, if it is plugged in, keeps showing just the first page.
+- It needs the Mac at 0.17. With an older Mac the switch says so (its note says it needs the Mac at 0.17) and the phone shows one page as before. Folders filling the empty spots and the bigger keys need the Mac at 0.17.1; with Mac 0.17 the pages show as in 0.19.
+- New in 0.28, only an iPad held on its side with "Several pages at once" on: a layout of its own, made for the biggest keys. The 4 pages fill the screen, two above two, each with its name above it. The keys stay square. On an iPad mini they are about 93 points (before about 50); on a 13-inch iPad about 114.
+- New in 0.30, only in that same layout: pull the navigation picture in from the left edge. Slide a finger from the far left edge of the screen to the right and the picture (all page groups with their pages as small pictures) slides in from the left over the keys, following your finger. Let go after a third of its width, or flick it, and it stays open; otherwise it springs back. It is 320 points wide and as tall as the screen, and the keys behind it are dimmed while it is open. Close it by sliding it back to the left, by tapping the dimmed keys beside it, or by tapping a page in it (you go to that page and it closes). It also closes by itself after the quiet time, following the switch "Hide the picture by itself" and its time "After" in Settings, Showing. A soft buzz tells you when it snaps open or shut by hand (it follows "Tap buzz"). A thin, short purple line at the left edge of the screen, halfway up, shows where to pull; a tap on it opens the picture too. It stands in the narrow margin at the edge, so the keys keep their size (about 93 points on an iPad mini). A swipe that starts at the far left edge (within 32 points of it) now pulls the picture in and no longer changes the page; swipes that start anywhere else on the keys still change page (sideways) or page group (up or down). The purple-framed "Pages" button works as before and shows the same picture.
+- Since 0.29 the five favourites have a thin gold ring round each, and the word "Favourites" is gold; the ring uses the room between the keys, so the keys keep their size.
+- The 5 round favourites stand in one more column at the right of the pages, exactly as big as the keys, under the small word "Favourites": three beside the upper pages, two beside the lower pages. In the sixth place of that column, under the two lower favourites, is the "Pages" button: a square as big as a key, not filled, with a purple frame, the purple word "Pages" and the name of your page group under it. Tap it and the navigation picture opens as a small plate over the keys; tap a page there to go to it and the plate closes. Hold it for the list of page groups. The "Pages" tab at the left edge and the picture beside the keys are not used in this layout; since 0.30 the picture can also be pulled in from the left edge (see above).
+- Everything else is one thin line, 30 points high, under the keys: at the left the green dot with the word "Mac" beside it and the Mac's app pill; in the middle the heading (page group · page) in small bold type; at the right Settings, Music and Private, each a small mark with its word beside it. The Music note keeps its thin green ring (26 points here). Nothing is hidden. There are no page dots and no big clock in this layout; the page names above the pages say where you are. The note on what the last tap did, and the battery warning, float for a moment at the top over the keys.
+- With only two pages showing (a page group with two pages), the two pages stand side by side and the favourites and the "Pages" button stand in a row under them (six places), because that gives bigger keys. With the favourites switched off, or none set, there is no extra column and the "Pages" button is a small purple-framed button in the thin line. Swipes on the keys work as before: sideways for pages, up or down for the page group.
+- Not changed: the iPhone, an iPad held upright, and an iPad on its side with "Several pages at once" off. Not yet tried on a real iPhone or iPad.
+- New in 0.34: a page group with only one page keeps this screen. Before: it switched to the one-page screen and the favourites jumped to the left of the keys (or under them). Now: its page stands in the first place (top left), the other places stay empty, and the favourites and the "Pages" button stay where they always are: on an iPad on its side in the column at the right, on an iPhone on its side in the row under the pages. The picture is still pulled in from the left edge. The empty places are clear frames as big as a page, so nothing moves. With "Several pages at once" off, nothing changed.
+- New in 0.31: a switch between 1 page and 4 pages on the screen itself. Before: only in Settings, Showing, "Several pages at once". Now: on top of the navigation picture sits a two-part switch: "4 pages" and "1 page" on an iPad, "2 pages" and "1 page" on an iPhone. The part in full purple is what shows now; a tap on the other part switches at once. It is there in every form of the navigation picture: pulled in from the left edge, in the plate of the "Pages" button, and beside the keys when one page shows. It does the same as the switch in Settings, which stays. The keys keep their size (93 points on an iPad mini with 4 pages).
+- New in 0.31: on an iPhone held on its side with 2 pages, pull the navigation picture in from the left edge, the same pull as on the iPad since 0.30. Before: with two pages side by side the iPhone had no navigation picture at all, because the keys need the whole width. Now: slide a finger from the far left edge to the right and the picture (320 points wide) slides in over the keys, which dim. It goes away with a slide back to the left, a tap beside it, a tap on a page, or by itself after the quiet time set in Settings. A thin purple line at the left edge, halfway up, shows where to pull; a tap on it opens the picture too. A swipe that starts at the far left edge never changes the page.
+- New in 0.31: an iPhone held on its side with 2 pages fills its width. The two pages stand side by side with no strip beside them (64-point keys on an iPhone 17 Pro; before: 28), and the favourites stand in a row under them with the "Pages" button at its end.
+- New in 0.31 (changed in 0.36): the name above the page you are on was blue and bold, the same blue as the frame round that page in the navigation picture, and the other names stayed grey. Since 0.36 the pages are set apart by colour and the page you are on is shown by a bold name and a thicker frame; see the line below.
+- New in 0.31: pages you placed on the Mac show in their places. In the Mac app, Set up keys has a box "Several pages at once" with four places (1 top left, 2 top right, 3 bottom left, 4 bottom right; an iPhone shows 1 and 2). A page you put there always shows there. Going to another of your placed pages changes only which name is bold. Empty places are filled as before, starting with the page you are on. This needs the Mac at 0.19; with an older Mac everything works as before.
+- New in 0.35: on an iPad held on its side, a Hub shows all its pages at once (up to four), and any other page group shows one page with the biggest keys; the "Pages" button becomes the Hub key when the keys have a Hub. See "Hubs: start screens".
+- New in 0.36: the pages set apart. Before: the pages stood side by side with only their names above them, and the page you were on had its name blue and bold. Now (the standard, "Frames"): each page sits on a pale plate in its own colour, with a thin frame of that colour, and its name is in that colour. The colours go by place: the first page purple, the second blue, the third green, the fourth red. The page you are on: its name is bold and its frame a little thicker.
+- New in 0.36: Settings has a choice "Groups" with three looks. "Frames" (the standard, as above). "Plates": each page on a light plain plate. "Heading lines": the name in the page's colour with a line under it, no plate. The choice is remembered on this iPhone or iPad. It only changes the pages shown side by side in "Several pages at once" (2 on an iPhone, 4 on an iPad).
+
+#### Hubs: start screens
+
+- New in 0.35 (it needs the Mac at 0.26). A Hub is a start screen. On the Mac, a page group is marked as a Hub in Set up keys, with the switch "Hub — a start screen". Your keys now have two: "Now" (where Deck Mate always starts: four pages, Live, My apps, Mac apps and Do) and "Life" (four pages: Training & health, Money & home, Work & focus and Mac, which holds every one of your apps).
+- iPad held on its side with "Several pages at once" on: a Hub shows all its pages at once (up to four). Any other page group, an app's page, shows ONE page with the biggest keys. The Favourites stay in their column on the right, with the Hub key under them. An app page with more pages: swipe sideways, or press its "More keys" key (it stands in the last place), to get to the next one.
+- The Hub key stands under the Favourites, where the "Pages" button was, and only when your keys have a Hub. Without Hubs the "Pages" button stays as before. On an app page it says "Hub" and goes to the first Hub (Now). On a Hub it says "→ Life" or "→ Now" and goes to the other Hub. Hold it for the list of all page groups, as you did with the "Pages" button. The navigation picture still comes in with a pull from the far left edge (the thin purple line).
+- Swipe sideways on a Hub and you are on the other Hub.
+- Following the Mac is unchanged. An app with its own page group comes to the front on the Mac: its page shows. Another app: the start Hub (Now). A page you picked by hand stays while the Mac moves between apps that have no page group of their own.
+- Hold an app key on a Hub and you see that app's page, without bringing the app forward on the Mac. This is set on the Mac, for each key, as its long-press action.
+- The iPhone is unchanged: a Hub shows there as a normal page group, one page at a time. The Stream Deck box and the Mac's keys on screen are unchanged too.
+
+#### Long press
+
+- A key with a small white dot in its top right corner has a second action. Hold the key for half a second and the second action runs. You feel a stronger buzz.
+- A long press on a key without a dot does the usual thing, as if you had tapped.
+- You set the second action on the Mac, in Set up keys, under "What it does", in the picker "Long press".
+- A broken long-press action shows the red corner, and the Mac says "Long press: <reason>".
+- Needs the AMS Deck Mate app at 0.5 on the Mac. Not yet tried on a real iPhone or iPad.
+
+#### Double press
+
+- New in 0.32. A key with a small white "×2" in its top right corner has a third action. Tap the key twice within a third of a second (0.33 seconds) and the double-press action runs. It works on the 15 keys and on the favourites.
+- The "×2" sits to the left of the place of the long-press dot. The dot still means only "hold". A key can have both.
+- The price, said plainly: a key that has a double press waits a third of a second after one tap, to see whether a second tap follows, and only then does its usual thing. Every key without a double press acts at once, as before. The Mac does the waiting, so an iPhone or iPad app 0.31 gets the double press too, from a Mac at 0.20.
+- A double tap on a key without a "×2" is two taps, one after the other, as before. A long press still works on a key that has both.
+- You set the double press on the Mac, in Set up keys, under "What it does", in the picker "Double press" (right under "Long press"). Before 0.32 there was no double press. A broken double-press action shows the red corner, and the Mac says "Double press: <reason>".
+- Needs the AMS Deck Mate app at 0.20 on the Mac. Not yet tried with a real finger on a real iPhone or iPad.
+
+#### Explain
+
+- New in 0.32. The button "Explain" says in words what a key does, without pressing it. It is a small question mark in a thin pink ring with its word under it. It stands with Settings, Music and Private, and those keep their exact places. Explain is added on the side away from the screen's edge.
+- Where: on the iPad's big-keys screen, in the thin line under the keys. On an iPhone held on its side, in the narrow column beside the keys. Held upright, in the top line (on an iPad at the right, before Music; on an iPhone at the left, beside the Mac dot, where there is room).
+- Tap Explain. It turns filled pink (white on pink), every key gets a thin pink frame, and a plate says: "Explain is on. Tap a key to read what it does — nothing is pressed. Tap Explain again to leave."
+- Tap a key (or a favourite). Nothing is pressed. The plate shows the key's words in bold, and under them "Tap …", "Hold …" (only when holding does something else) and "Twice …" (only when the key has a double press). Tap key after key.
+- The plate stands at the top of the screen when the key is in the lower half, and at the bottom when the key is in the upper half, so it never covers the key.
+- To leave, tap Explain again, and the keys act again. It also ends when Settings opens or the app leaves the screen. It never ends by itself while you look, so a tap meant for reading can never press a key.
+- Swipes work as before while Explain is on: pages, page groups and the pull from the left edge.
+- The button only shows while the phone is connected to a Mac with AMS Deck Mate 0.20 or later, because the Mac sends the words. With an older Mac there is no Explain button. Pink means Explain only, on the iPhone and iPad.
+- Not yet tried with a real finger on a real iPhone or iPad.
+
+#### Training today
+
+- New in 0.33. A key "Training today" shows today's training session from AMS Triathlon Training. You place it on the Mac, in Set up keys, under "What it does", in the same group as the PARAGON kinds. It needs AMS Triathlon Training 2.8 or later, opened at least once that day, and the Mac app at 0.23 or later.
+- What the key says. A session to do: the planned length in large words, for example "45 min", and under it "Run · to do" (with more to do: "Run · to do +1"). With no planned length: the sport in large words and "to do" under it. The key wears the green of AMS Triathlon Training (needs the Mac at 0.28; before: teal).
+- All of today's sessions done: "Done", the sport under it (or "2 sessions"), green. Missed (nothing left to do, at least one missed): "Missed", the sport under it, grey-blue. A rest day: "Rest" and "Rest day", in the colour of AMS Triathlon Training (needs the Mac at 0.28; before: teal).
+- No fresh facts: "–" and "Open Triathlon", grey-blue. This is so when AMS Triathlon Training was not opened today on any device Deck Mate can see, or its note is more than 36 hours old, or it is from another day. The key never shows yesterday's session and is never red. "No Triathlon": AMS Triathlon Training is not on the Mac and no phone has told Deck Mate anything. "Update Deck Mate": the note is in a newer format than Deck Mate knows.
+- Press for done, on the iPhone. When AMS Triathlon Training is on this iPhone and the session is today's, still to do and has a planned length, the key says "Run · press for done" under the length. A tap logs the session as done, exactly as planned, the same as the button "Done as planned" in AMS Triathlon Training. AMS Triathlon Training comes to the front on the session's page, and that is your confirmation. To come back, switch to Deck Mate yourself. A second tap is harmless.
+- On the iPad, or whenever logging is not possible, a tap only opens the session in AMS Triathlon Training: on this device if AMS Triathlon Training is here, else on the Mac. Nothing is changed. The reason: only the iPhone can log sessions in AMS Triathlon Training. On "–" with "Open Triathlon", a tap opens the Today page of AMS Triathlon Training; when you come back to Deck Mate, the key shows the session.
+- Explain (see "Explain") says the session's full name, for example "Easy run, 45 min, to do. A press logs it as done in Triathlon Training." On the iPad: "… A press opens it in Triathlon Training."
+- Where the key gets its facts. AMS Triathlon Training keeps a small "today" note in this device's Keychain, in a group that both apps share (this device only, never in iCloud). It holds only the sport, the session's name, the planned length, whether it is done and this week's hours. Deck Mate reads it and never changes it. It reads it when it connects to the Mac, when it comes to the front and once a minute, and tells the Mac over the private line. The Mac draws the key from the newest note it has. So the Stream Deck also shows "Done" after you logged on the iPhone, as long as Deck Mate was open after it.
+- The phone opens a link of AMS Triathlon Training only if it starts with "amsworkoutsync://", only within 3 seconds of a tap on this phone, and only if the link is in this phone's own note (or is the Today page).
+- Old and new together: this app 0.33 needs the Mac app at 0.23 or later for this key. With an older Mac the key does not exist. A Deck Mate on the phone before 0.33 still shows the key with a Mac at 0.23, but a tap there always opens the session on the Mac.
+- Not yet tried on a real iPhone, with the real Keychain group and the real AMS Triathlon Training.
+
+#### The favourites row
+
+- 5 keys that stay in place on every page and in every page group. They show as a row under the 15 keys. Since 0.21 they are round, in the row and everywhere else, so a round key always means a favourite and a rounded square is one of the 15 keys. They work as before: tap, or hold for the long press.
+- New in 0.21, only with the device on its side and the navigation picture hidden: the row moves into a column of five round keys on the left, right next to the purple "Pages" tab, in the same order as the row (the first favourite at the top). The 15 keys then use three rows only and grow: on an iPad from about 179 to about 220 points, on an iPhone from about 68 to about 96 points. The favourites in the column are smaller than the 15 keys (about 128 points on an iPad, about 54 on an iPhone; five of them are as tall as three keys). Show the picture again and the favourites go back to the row under the keys. The move is animated, together with the picture.
+- New in 0.29: every favourite has a thin gold ring round it, a little outside the key, so you see at once which keys are favourites. The ring shows wherever favourites show (the row, the column beside the keys, the column and row of the big-keys iPad screen), and on an empty favourite place too. The keys keep their size. Gold is only for favourites.
+- You set them on the Mac, in Set up keys, in the row "Favourites" under the 15 keys. A favourite can be anything except a folder or Back, and it can have a long press too (and, since 0.32, a double press).
+- A favourite that moves to another page or page group moves your own place when this device has its own keys, and otherwise the Mac's place.
+- New in 0.28, only an iPad held on its side with "Several pages at once" on: the five round favourites stand in one column at the right of the pages, exactly as big as the keys (about 93 points on an iPad mini), each in a thin gold ring (since 0.29) that stands just outside the key, under the small word "Favourites" (gold since 0.29): three beside the upper pages, two beside the lower ones, and the purple "Pages" button in the sixth place. With only two pages showing they stand in a row under the pages instead.
+- The row only shows when at least one favourite is set. In Settings, the switch "Favourites row" (on at first) turns it off.
+- Needs the AMS Deck Mate app at 0.5 on the Mac.
+
+#### The Mac at a glance and the music button
+
+- Mac at a glance: one small pill at the bottom middle of the screen (since 0.28, on an iPad held on its side with "Several pages at once" on, at the left of the thin line under the keys, beside the green dot and the word "Mac"), with the name of the app in front on the Mac, for example "Safari". Since 0.15 the words and the pill are the same green as the settings gear (before, blue words on a light blue pill). It no longer shows the Mac's battery (0.13 had a second, green pill for it; it was removed in 0.14). With the iPhone held on its side (since 0.16), the pill sits at the top of the narrow column to the right of the keys, in line with the top keys, turned on its side so it reads from top to bottom. In 0.13 to 0.15 it sat in the left panel, above the buttons.
+- Music button: a small green music note inside a thin green ring, with its word under it (since 0.27 the thin ring is back; it is never filled; 0.21 to 0.26: no ring at all). Held upright it is at the top right, beside the settings button. Since 0.13, with the iPad held on its side, it is at the bottom left, under the navigation picture. Since 0.16, with the iPhone held on its side, it is in the narrow column to the right of the keys, at the bottom, between the lock above and the gear below; in 0.13 to 0.15 it was at the bottom of the left panel. Since 0.27 the note sits inside a thin green ring: a 1-point line in the Settings green at half strength, never filled, the same by day and by night, and the same whether music plays or not (0.21 to 0.26: the note alone, with no ring; 0.19.1 to 0.20: a light green filled circle behind it). The ring is 30 points across on an iPad and 26 on an iPhone; the note inside is 18 and 16 points. While something is playing, the word under it says "Playing" instead of "Music". Tap it and a small plate opens with the song and artist playing on the Mac (Spotify and Apple Music), buttons for play or pause, next, quieter and louder, and the Mac's volume in percent. The plate has a solid background. Tap outside the plate to close it. One tap on quieter or louder moves the volume by 6 points.
+- Until the next change of song or pause after the Mac app has started, the plate says "Nothing playing yet". The Mac hears about the song from the player only when something changes.
+- Play or pause and next use the same one-time Accessibility permission on the Mac as music keys. Volume needs none. Play or pause is not yet tried.
+- The Mac looks at its battery and volume every 5 seconds, but only while such a device is connected.
+- Both have a switch in Settings ("Mac at a glance" and "Music button", on at first). Both need the AMS Deck Mate app at 0.5 on the Mac.
+
+#### Dark while the Mac sleeps
+
+- New in 0.9. When the Mac's screen goes to sleep, or the Mac sleeps, this iPhone or iPad goes black with a small moon drawing and the words "Mac asleep".
+- While it is dark the screen is allowed to lock itself like normal. It no longer keeps itself awake.
+- New in 0.18: after a tap that shows the keys, the screen stays awake until 2 minutes after your last touch; then the dark screen and the normal auto-lock come back. If the Mac sleeps and its line is then lost for 10 minutes (switched off), the screen stops saying "Mac asleep" and says it is looking for the Mac.
+- When the Mac wakes, the screen brightens by itself. One tap on it shows the keys again.
+- A switch "Dark while the Mac sleeps" in Settings, under Showing (on at first), turns it off. Then nothing changes: the keys stay and the screen stays awake as before.
+- It needs the AMS Deck Mate app at 0.7 on the Mac. With an older Mac nothing changes.
+- New in 0.11: when the Mac wakes from sleep, a short note "Mac is back" shows on the key screen. It uses the same switch as the "what ran" note, so hiding that note hides this one too. It works with a Mac at 0.7 or later.
+
+#### Recent app and Ask AI keys
+
+- Two new kinds of key, set up on the Mac (0.7), show and work here too. The Mac draws them.
+- "Recent app" shows the icon and name of an app you used before the one in front on the Mac: 1st, 2nd or 3rd. The picture changes by itself as you switch apps on the Mac. Tap it and the Mac brings that app forward. Until enough apps have been used it shows a clock and "Recent".
+- "Ask AI" opens Raycast AI Chat on the Mac with the text you last copied there already filled in. Not yet tried against the real Raycast.
+- Since Mac 0.8, two more kinds of key show and work here too, drawn by the Mac.
+- "Last copied text" (1st, 2nd or 3rd) shows the first words of a text you copied on the Mac, up to 18 letters. Those first words are visible on the key, so take care when others can see your screen. Tap it and the Mac pastes that text where its cursor is.
+- "Recent file" (1st, 2nd or 3rd) shows the name of a file you opened lately on the Mac. Tap it and the Mac opens the file.
+- Since Mac 0.9, "Last copied text" has a fourth choice, "A list to pick from". The key shows a clipboard drawing and "Copied texts". Tap it and a small list of your earlier copied texts opens on the Mac, at its mouse pointer. You choose there with the Mac's mouse, not on this screen.
+
+#### Raycast keys
+
+- A key that runs a Raycast command works from the iPhone like any other key. The command runs on the Mac.
+- You set up keys on the Mac, in "Set up keys". The iPhone shows what you set up there.
+
+#### Signs in this app
+
+- Marks and colours in this app, each with one meaning. If you meet a mark that is not here, it is a bug.
+- Coloured dot at the top (the link to the Mac), with the word "Mac" under it (since 0.28, on an iPad held on its side with "Several pages at once" on, in the thin line under the keys with the word beside it): green means connected to your Mac; amber means looking for the Mac or waiting for it to allow this iPhone or iPad; red means the Mac said no. Tap it for the words. New in 0.24: on an iPhone held on its side with the navigation picture hidden, it sits at the top of the narrow column beside the keys.
+- Small lock ("Private"; since 0.28, in the thin line with its word beside it, in that layout): the line to the Mac is private, so nobody else on the Wi-Fi can read your keys or press them. Upright it sits beside the link dot; on its side it sits in the column beside the keys. Tap it for the words.
+- Note in a thin green ring ("Music" under it) = Music; a tap opens what is playing on the Mac. Since 0.27 the ring is a thin line, never filled, the same by day and by night; it does not change when music plays, only the word under it says "Playing" instead of "Music". (0.21 to 0.26: the note alone, no ring.)
+- Round gear ("Settings"): opens Settings. Everyone knows the gear; it now also has a tiny word under it.
+- Small white dot in a key's top right corner: the key has a long-press action. Hold it for half a second.
+- Small white "×2" in a key's top right corner (new in 0.32): the key has a double press. Tap it twice within a third of a second. It sits to the left of the place of the dot; a key can show both.
+- Question mark in a thin pink ring with the word "Explain" (new in 0.32; pink means Explain only): the Explain button. Filled pink: Explain is on. A thin pink frame round every key: Explain is on, and a tap reads the key instead of pressing it.
+- Green "Done" on a "Training today" key (new in 0.33, needs Mac 0.23): all of today's training sessions are done. Green is used as on the other keys, for good and all fine. The green of AMS Triathlon Training = a session to do or a rest day (needs the Mac at 0.28; before: teal). Grey-blue = nothing fresh to show ("–" and "Open Triathlon") or nothing left to do and one missed ("Missed"). Never red.
+- "+1" behind the words on that key, "Run · to do +1" (new in 0.33): one more session waits today. "press for done" (new in 0.33, iPhone only): a tap logs the session as done in AMS Triathlon Training.
+- Words on a fan key (changed in 0.32, needs Mac 0.20): "Cool · 8 min" on the key that is on means the minutes left; "Cool 10 min" on a key that is off means what a press gives. "Cool" alone means on with no end. The Mac draws these words.
+- Small red corner on a key: that key is broken on the Mac. The note at the bottom says why.
+- Red note with a warning drawing at the bottom: a key did not work. It always shows.
+- Amber line with a warning drawing under the heading, such as "Battery 18 % – plug in": this iPhone or iPad is at 20 % or less and not charging.
+- Small dots under the keys: one for each page. The filled one is the page you are on. None inside a folder or when there is one page, and none on an iPad held on its side with "Several pages at once" on (since 0.28).
+- Two-part purple switch on top of the navigation picture (new in 0.31): "4 pages" and "1 page" on an iPad, "2 pages" and "1 page" on an iPhone. The part in full purple is what shows now; a tap on the other part switches. It is the same as the switch "Several pages at once" in Settings.
+- Blue frame in the navigation picture: the page showing now (this is the navigation picture only; the pages shown side by side use bold names and a thicker frame since 0.36). Purple ribbon over a page group's pages: the page group you are in; grey-blue: the others.
+- Thin purple tab at the left edge with the word "Pages" and a small grip mark (since 0.20): the navigation picture is hidden. Tap it, or pull it to the right, to show the picture again. Its purple is the same as the ribbon of the page group you are in. Since 0.21 it is exactly as tall as the keys, on the iPhone too. Since 0.22 the word is bigger and the tab wider; the picture also hides by itself after a quiet minute, and this tab brings it back. New in 0.23: when the picture has just hidden itself, the tab nudges twice to the right and back and its purple turns lighter for about a second and a half, to show where the picture went (a swipe by hand does not do this); the quiet time can be 30 seconds, 1 minute or 2 minutes. New in 0.24: hold the tab for about half a second and a small list of your page groups opens; tap one to jump to its first page without bringing the picture back (the group you are in says "(here)"). A light buzz tells you when the picture snaps away or comes back by your own swipe, pull or tap (it follows the switch "Tap buzz"). New in 0.25: on an iPhone held on its side the tab also shows the name of your page group under the word "Pages", small and in lighter white (cut short with "…" when long); an iPad's tab shows only "Pages". New in 0.26: swipe up or down on the tab for the next or previous page group (up = next); it follows the switch "Swipe up or down changes page group" and gives a soft buzz.
+- Thin, short purple line at the left edge of the screen, halfway up (new in 0.30 on an iPad held on its side with "Several pages at once" on; since 0.31 also on an iPhone held on its side with 2 pages): it shows where to pull the navigation picture in from the left. Slide a finger from the edge to the right, or tap the line. Its purple is the same as the "Pages" tab, the ribbon of the page group you are in and the "Pages" button: purple means pages.
+- Small purple words "Hold for groups" under the bottom of the "Pages" tab (since 0.25): a hint that holding the tab opens the list of your page groups. It shows for 8 seconds each time the tab appears, the first 3 times only, and stops for good once you have used the list. New in 0.26: by day it is the tab's purple, on a dark background a lighter purple.
+- Round key in a gold ring: a favourite (round since 0.21, gold ring since 0.29; gold means nothing else in the app). One of the 5 favourites, in the row under the keys or, with the navigation picture hidden and the device on its side, in the column beside the "Pages" tab; since 0.28, on an iPad held on its side with "Several pages at once" on, in the column at the right of the pages. Tap it to run it; hold it for the long press. A rounded square key is one of the 15 keys.
+- Square with a purple frame, not filled, with the purple word "Pages" and your page group's name under it (since 0.28; iPad held on its side, "Several pages at once" on): opens the navigation picture as a small plate over the keys; tap a page there to go to it. Hold it for the list of page groups. It is the same "Pages" as the purple tab at the left edge in other layouts. Since 0.30 the picture can also be pulled in from the far left edge in this layout (see the thin purple line). With favourites off it is a small purple-framed button in the thin line.
+- Square with a purple frame, not filled, with the purple word "Hub", "→ Life" or "→ Now" (new in 0.35; iPad held on its side with "Several pages at once" on, under the Favourites, where the "Pages" button was, and only when the keys have a Hub): goes to a start screen. "Hub" on an app page goes to the first Hub (Now); "→ Life" or "→ Now" on a Hub goes to the other Hub. Hold it for the list of all page groups. Purple means pages in this app, and it still does.
+- Small name above each page when "Several pages at once" is on: the name of that page. Since 0.36 each page has the colour of its place: purple (first), blue (second), green (third), red (fourth). These colours say which place a page has, not which page you are on, and red here is not trouble. The page you are on has a bold name and a frame a little thicker. Before 0.36 (since 0.31): the name in blue and bold was the page you are on and the other names were grey.
+- Green pill at the bottom: the name of the app in front on the Mac.
+- Black screen with a small moon and "Mac asleep": the Mac's screen is asleep. One tap shows the keys.
+- Large dimmed clock with the date: the resting clock. One tap brings the keys back.
+- Page on a pale plate with a thin frame in its own colour, name in the same colour (new in 0.36, standard "Frames"; shown when "Several pages at once" is on): the colour is the page's place, first purple, second blue, third green, fourth red. Bold name and a thicker frame: the page you are on. With the Settings choice "Plates" each page sits on a light plain plate; with "Heading lines" the name has a line under it and there is no plate.
+- Small light-grey ring in a key's bottom-left corner (new in 0.36, needs the Mac at 0.27): the key asks first. Tap it once, then tap again within 3 seconds.
+- Red key with the word "Sure?" and "Press again" under it (new in 0.36, needs the Mac at 0.27): the key is waiting for your second tap, for 3 seconds. Tap again and it does its job; do nothing and it goes back and nothing happens. Red here means "waiting for you", not trouble.
+- An app key in the colour of its app (new in 0.36, needs the Mac at 0.27): green, dark lilac, graphite and so on, taken from the app's own icon. Before: all app keys were blue. Blue no longer means "app" on its own.
+- A key in the colour of the app it opens, with a Live figure (new in 0.37, needs the Mac at 0.28; before: teal) = nothing special is going on: Garmin keys wear the blue of the AMS Garmin board app, weather Weather's blue, Training today the green of AMS Triathlon Training. Signal colours stay: green = good or done, amber = waits for you or low, red = bad, grey-blue = no fresh numbers.
+- A link key in the colour of an app or of a website's icon, or raspberry (new in 0.37, needs the Mac at 0.28; before: all links were teal): raspberry means a link with no icon of its own yet. Teal no longer shows on any key.
+
+#### Forget and ask again
+
+- In the iPhone's Settings you see which Mac it uses. "Forget this Mac" makes the iPhone start fresh and ask the Mac again.
+- On the Mac, the card "iPhone" in Settings lists the allowed iPhones. "Forget" takes the permission back. That iPhone then shows "Ask again".
+- On the Mac, the checkbox "Let an iPhone use these keys" switches all of this on or off.
+
+#### When it says "Looking for your Mac…"
+
+- Check that the AMS Deck Mate app is open on your Mac, in the menu bar at the top.
+- Check that Wi-Fi and Bluetooth are on, on the iPhone and on the Mac.
+- Bring the iPhone close to the Mac.
+- On the iPhone open Settings, Privacy & Security, Local Network, and make sure Deck Mate is switched on.
+- On the Mac, in Deck Mate's Settings, the checkbox "Let an iPhone use these keys" must be on.
+- After 20 seconds a card appears: turn on Personal Hotspot on the iPhone and pick the iPhone in the Mac's Wi-Fi menu. The button "Open Settings" takes you to the iPhone's Settings. The close (x) button hides the card.
+- New in 0.17: a tap on a key while the app is looking for the Mac now says "Looking for your Mac". Before, the tap just vanished.
+
+#### When the line goes quiet
+
+- New in 0.17, with a Mac at 0.15. The app asks the Mac "are you there?" every 5 seconds, and the Mac answers.
+- When nothing at all comes back for 12 seconds, the app stops saying Connected and looks for the Mac again. Before, after a change of Wi-Fi or when the Mac dropped off the Wi-Fi, it could say Connected for ever while taps went nowhere.
+- A sleeping Mac is not given up on. The dark "Mac asleep" screen stays as it was.
+- Only the keys that look different travel now. With a running timer, only that one key's picture arrives each second, instead of all fifteen. That saves battery and Wi-Fi.
+- With an older Mac app, everything works as before.

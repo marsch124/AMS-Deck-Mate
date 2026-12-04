@@ -326,14 +326,7 @@ struct PhoneSettings: View {
     // MARK: How it works and What's new
 
     private var guidePage: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            ForEach(PhoneGuide.sections) { section in
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(section.title).font(.headline).foregroundStyle(PhonePalette.part(section.part))
-                    ForEach(section.lines, id: \.self) { Text($0).fixedSize(horizontal: false, vertical: true) }
-                }
-            }
-        }
+        GuideCourseView(parts: GuideCourse.phone)
     }
 
     private var newsPage: some View {

@@ -568,14 +568,7 @@ struct SettingsView: View {
     }
 
     private var guidePage: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            ForEach(Guide.sections) { section in
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(section.title).font(.headline).foregroundStyle(Palette.part(section.part, scheme))
-                    ForEach(section.lines, id: \.self) { Text($0).fixedSize(horizontal: false, vertical: true) }
-                }
-            }
-        }
+        GuideCourseView(parts: GuideCourse.mac)
     }
 
     private var newsPage: some View {

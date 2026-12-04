@@ -90,6 +90,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
             NSApp.terminate(nil)
             return
         }
+        // For checks: "--guide <folder>" writes every part of How it works as one picture, by day and by night.
+        if let index = arguments.firstIndex(of: "--guide"), index + 1 < arguments.count {
+            Snapshots.guide(to: URL(fileURLWithPath: arguments[index + 1]))
+            NSApp.terminate(nil)
+            return
+        }
         // For checks: "--actions" says what the 0.13 keys would do right now and does none of it.
         if arguments.contains("--actions") {
             MacDoer.dryRun { words in
@@ -908,6 +914,15 @@ enum Snapshots {
         strip.unlockFocus()
         save(strip.tiffRepresentation.flatMap { NSBitmapImageRep(data: $0) }, "box-keys", folder)
         print("snapshots written")
+    }
+
+    static func guide(to folder: URL) {
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        for (name, look) in [("day", NSAppearance.Name.aqua), ("night", NSAppearance.Name.darkAqua)] {
+            for part in GuideCourse.mac {
+                shot(GuideCourseView(parts: [part]).padding(16).frame(width: 470, alignment: .leading), "part-\(part.id)-\(name)", look, folder)
+            }
+        }
     }
 
     private static func shot<Content: View>(_ view: Content, _ name: String, _ look: NSAppearance.Name, _ folder: URL) {
