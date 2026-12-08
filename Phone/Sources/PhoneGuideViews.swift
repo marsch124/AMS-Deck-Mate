@@ -135,6 +135,11 @@ struct GuideCourseView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
+            if let course = URL(string: "https://claude.ai/artifact/RFvQk8n2gQ8UVPhzxoERP4") {
+                Link("Course: learn it with a practice screen", destination: course)
+                    .font(.callout.weight(.semibold)).foregroundStyle(parts.first.map { PhonePalette.part($0.part) } ?? Color.accentColor)
+                    .accessibilityIdentifier("guide-course")
+            }
             Text("Tap a picture to see it bigger. Numbered circles on a picture match the numbered lines.")
                 .font(.callout).foregroundStyle(.secondary)
             contents

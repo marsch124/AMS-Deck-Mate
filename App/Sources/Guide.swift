@@ -4,6 +4,9 @@ enum Guide {
     struct Release: Identifiable { let id: String; let date: String; let new: [String]; let changed: [String]; let fixed: [String] }
 
     static let releases: [Release] = [
+        Release(id: "0.32.1", date: "8 Dec 2026", new: [
+            "How it works starts with a line that opens this app's course - a practice screen in the browser where you try every part without touching your own data."
+        ], changed: [], fixed: []),
         Release(id: "0.32", date: "4 Dec 2026", new: [
             "The part you are reading is marked in the contents list. Before: the 21 titles in the list all looked the same, wherever you were on the page. Now: the title of the part in view is bold on a soft tinted background, and it changes as you scroll.",
             "A \"Back to the top\" button floats at the bottom right of How it works as soon as the contents list has scrolled out of sight; one click returns to the list."

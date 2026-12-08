@@ -1108,6 +1108,7 @@ Only the key screen of the iPhone and iPad app changes; the Mac app is unchanged
 - The small lock, music and gear buttons have a tiny word under them: "Private", "Music", "Settings". The coloured link dot to the Mac has the word "Mac" under it; a tap explains its colours (green, amber, red).
 - Both guides have a part "Signs in this app" listing every mark and colour that means something, each with its meaning: Mac guide (red corner, white dot, letter mark, white frame, lock, header words (Search, Set up, Hide), cross, "+ Page group" and "+ Page", warning, tile colours, grey-blue old number, link dot); phone guide (link dot colours, lock, music, gear, white dot, red corner, red note, amber battery line, page dots, navigation frame and ribbons, page names, app pill, moon, resting clock).
 - How it works and What's new are updated in both apps (Mac guide `Guide.swift`, phone guide `PhoneGuide.swift`).
+- Since Mac 0.32.1 and iPhone/iPad 0.40.1 the very first line of How it works is "Course: learn it with a practice screen" (identifier `guide-course`); it opens the app's course in the browser: https://claude.ai/artifact/RFvQk8n2gQ8UVPhzxoERP4.
 
 ## 124. Several pages at once: folders fill empty spots (Mac 0.17.1 build 27, iPhone and iPad 0.19.1 build 25)
 - **Why.** Tried on an iPad: the page group "Notion" (2 top pages) showed just 2 small pages at the bottom, and "AMS Deck" (only the page Home plus folders) showed 1 page.
